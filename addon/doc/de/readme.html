@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>ThaiOCRPerfectMaker NVDA-Erweiterung</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: #fff;
+    padding: 20px 40px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+h1, h2, h3 {
+    text-align: center;
+}
+b {
+    font-weight: bold;
+}
+.section {
+    margin-bottom: 30px;
+}
+.nvda-logo {
+    display: block;
+    margin: 0 auto 20px;
+    width: 120px;
+    height: auto;
+}
+.hotkey {
+    background: #f8f9fa;
+    border-left: 4px solid #3498db;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+}
+.tap-explanation {
+    background: #e8f4fc;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+.feature-item {
+    margin: 15px 0;
+    padding-left: 10px;
+}
+.note {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="section">
+    <img src="https://www.nvaccess.org/files/nvda/documentation/userGuide/images/nvda.ico" alt="NVDA-Logo" class="nvda-logo">
+    <h1>ThaiOCRPerfectMaker</h1>
+    <br>
+    <p style="text-align: center;">Thailändischen Text aus PDF- und Bilddateien vorlesen, als Text- oder Word-Datei speichern, Rechtschreibung prüfen und PDF-Seiten zuschneiden – alles über ein einziges Tastenkürzel.</p>
+</div>
+<br>
+<div class="section">
+    <p style="text-align: center;"><b>Autor:</b> chai chaimee</p>
+    <p style="text-align: center;"><b>URL:</b> https://github.com/chaichaimee/ThaiOCRPerfectMaker</p>
+</div>
+<br>
+
+<div class="section">
+<h2>Einführung</h2>
+<br>
+<p>ThaiOCRPerfectMaker wandelt thailändischen Text in PDF- und Bilddateien in eine Text- oder Word-Datei um, die Sie lesen, durchsuchen und bearbeiten können. Die Erweiterung nutzt die Open-Thai-OCR-Engine und arbeitet im Hintergrund, sodass NVDA während einer Konvertierung reaktionsfähig bleibt.</p>
+<br>
+<p>Sie benötigen nur ein einziges Tastenkürzel. Drücken Sie es auf einer Datei im Datei-Explorer oder an einer beliebigen anderen Stelle, um eine Datei auszuwählen. Dasselbe Tastenkürzel prüft auch die Rechtschreibung einer fertigen Text- oder Word-Datei und schneidet Seiten aus einer PDF-Datei heraus.</p>
+<br>
+<p>Lange Dokumente sind kein Problem. Sie können eine Konvertierung pausieren, anhalten und später fortsetzen. Die Erweiterung vergleicht sorgfältig mehrere Erkennungsdurchläufe jeder Zeile und nutzt ein thailändisches Wörterbuch, um Ihnen das genaueste Ergebnis zu liefern.</p>
+</div>
+<br>
+
+<div class="section">
+<h2>Tastenkürzel</h2>
+<br>
+<div class="hotkey">
+<b>Alt+Windows+O</b><br>
+Einfaches Drücken: Ausgewählte PDF- oder Bilddatei in eine Text- oder Word-Datei konvertieren oder die Rechtschreibung der ausgewählten Text- oder Word-Datei prüfen<br>
+Doppeltes Drücken: Einstellungen von ThaiOCRPerfectMaker öffnen<br>
+Dreifaches Drücken: Ausgewählte PDF-Datei mit dem PDF-Schneider zuschneiden
+</div>
+<br>
+<p>Das Tastenkürzel kann im NVDA-Dialog „Eingaben“ in der Kategorie „ThaiOCRPerfectMaker“ geändert werden. Auf sicheren Bildschirmen wird die Erweiterung nicht ausgeführt.</p>
+</div>
+<br>
+
+<div class="section">
+<h2>Funktionen</h2>
+<br>
+
+<h3>PDF- oder Bilddatei konvertieren</h3>
+<div class="feature-item">
+<p>Die Erweiterung liest thailändischen Text aus PDF-Dateien sowie aus folgenden Bildformaten: PNG, JPG, JPEG, BMP, TIFF (einschließlich mehrseitiger Dateien), WebP, JP2 sowie PGM, PPM, PBM. Das Ergebnis wird gemäß Ihrer Auswahl in den Einstellungen als Textdatei (.txt) oder als Word-Datei (.docx) gespeichert.</p>
+<br>
+<p><b>Beispiel:</b> Ein gescanntes Buch namens book.pdf ist im Datei-Explorer ausgewählt. Nach der Konvertierung erscheint book.txt im selben Ordner, mit einer Seitenzeile („Page“) vor dem Text jeder Seite.</p>
+<br>
+<p><b>Schritt für Schritt:</b></p>
+<ol>
+<li>Öffnen Sie den Datei-Explorer und wählen Sie die PDF- oder Bilddatei aus.</li>
+<li>Drücken Sie einmal Alt+Windows+O.</li>
+<li>Ein Fortschrittsfenster öffnet sich. Warten Sie, während die Seiten nacheinander eingelesen werden.</li>
+<li>Wenn die Konvertierung abgeschlossen ist, hören Sie zwei Signaltöne und NVDA sagt an, wie viele Seiten konvertiert wurden und wo das Ergebnis gespeichert wurde.</li>
+<li>Öffnen Sie die Ergebnisdatei. Wenn Sie „Datei nach Abschluss öffnen“ aktiviert haben, öffnet sie sich automatisch.</li>
+</ol>
+</div>
+<br>
+
+<h3>Datei von überall auswählen</h3>
+<div class="feature-item">
+<p>Wenn der Datei-Explorer nicht das aktive Fenster ist oder das ausgewählte Element keine unterstützte Datei ist, öffnet sich das Dialogfeld „PDF- oder Bilddatei auswählen“. Es kann PDF- und Bilddateien gemeinsam, nur PDF-Dateien oder nur Bilddateien anzeigen. Es startet im Ordner der zuletzt konvertierten Datei. Wenn Sie das Tastenkürzel drücken, während im Datei-Explorer ein Ordner ausgewählt ist, startet der Dialog in diesem Ordner.</p>
+<br>
+<p>Wenn der gewählte Dateityp nicht unterstützt wird, fordert NVDA Sie auf, eine PDF-, PNG-, JPG-, BMP- oder TIFF-Datei auszuwählen.</p>
+</div>
+<br>
+
+<h3>Fortschrittsfenster, Pause und Stopp</h3>
+<div class="feature-item">
+<p>Während eine Datei konvertiert wird, zeigt ein Fortschrittsfenster eine Liste namens „Fortschrittsdetails“ an. Der erste Eintrag ist der Dateiname und der zweite Eintrag die aktuelle Seite samt Prozentangabe, zum Beispiel „Seite 3 von 20, 15%“. Drücken Sie Pfeil hoch und Pfeil runter, um diese Einträge zu lesen. Unterhalb der Liste befinden sich ein Fortschrittsbalken und zwei Schaltflächen.</p>
+<br>
+<p><b>Pause:</b> Die aktuell gelesene Seite wird zunächst beendet, danach wartet die Konvertierung. Die Schaltfläche ändert sich zu „Fortsetzen“. Drücken Sie sie erneut, um fortzufahren.</p>
+<br>
+<p><b>Stopp:</b> Beendet die Konvertierung. Bereits fertige Seiten bleiben erhalten. Escape und die Schließen-Schaltfläche des Fensters funktionieren wie Stopp.</p>
+<br>
+<p>Wenn Sie Alt+Windows+O drücken, während bereits eine Konvertierung läuft, meldet NVDA, dass bereits eine Datei konvertiert wird, und holt das Fortschrittsfenster in den Vordergrund. Nach Abschluss der Konvertierung kehrt der Fokus zu dem Fenster zurück, in dem Sie zuvor gearbeitet haben.</p>
+</div>
+<br>
+
+<h3>Angehaltene Konvertierung fortsetzen</h3>
+<div class="feature-item">
+<p>Die fertigen Seiten werden während der Konvertierung auf Ihrem Computer gespeichert, sodass ein langes Buch niemals verloren geht, falls Sie den Vorgang anhalten, NVDA beendet wird oder der Computer herunterfährt.</p>
+<br>
+<p><b>Schritt für Schritt:</b></p>
+<ol>
+<li>Halten Sie die Konvertierung an oder lassen Sie sie unterbrechen.</li>
+<li>Wählen Sie dieselbe Datei später erneut mit Alt+Windows+O aus.</li>
+<li>Es erscheint die Frage: „Konvertierung fortsetzen?“. Dabei wird angegeben, wie viele Seiten bereits konvertiert wurden und ab welcher Seite fortgesetzt würde.</li>
+<li>Wählen Sie „Ja“, um ab dieser Seite fortzufahren, oder „Nein“, um den gespeicherten Fortschritt zu verwerfen und neu zu beginnen.</li>
+</ol>
+<br>
+<p>Der gespeicherte Fortschritt wird nur angeboten, wenn die Datei unverändert geblieben ist und die Leseeinstellungen mit den vorherigen übereinstimmen: Genauigkeit, PDF-Auflösung, Bild verbessern, Thailändisches Wörterbuch verwenden, Serifenlose Schriftarten und die zu konvertierenden Seiten. Einstellungen, die nur das Aussehen des Ergebnisses verändern – wie „Speichern unter“ oder „Zeilenumbrüche beibehalten“ –, können vor dem Fortsetzen frei geändert werden.</p>
+</div>
+<br>
+
+<h3>Nach Abschluss der Konvertierung</h3>
+<div class="feature-item">
+<p>Sie hören zwei Signaltöne und NVDA sagt „Konvertierung abgeschlossen“ zusammen mit der Seitenanzahl und dem vollständigen Pfad der gespeicherten Datei an.</p>
+<br>
+<p>Falls der Dateiname bereits vergeben ist, erhält die neue Datei eine Nummer: book (2).txt, book (3).txt usw., sodass nichts überschrieben wird. Falls in den gewählten Zielordner nicht geschrieben werden kann, wird das Ergebnis stattdessen in einem „results“-Ordner im Datenverzeichnis der Erweiterung gespeichert und NVDA sagt diesen Pfad an.</p>
+<br>
+<p>Wenn das Wörterbuch Wörter findet, die falsch geschrieben erscheinen, teilt NVDA Ihnen außerdem die Anzahl der verdächtigen Wörter mit und erinnert Sie daran, die Ergebnisdatei auszuwählen und Alt+Windows+O zu drücken, um sie zu prüfen.</p>
+</div>
+<br>
+
+<h3>Ersteinrichtung</h3>
+<div class="feature-item">
+<p>Die OCR-Komponenten sind nicht im Erweiterungspaket enthalten. Sie werden einmalig aus den offiziellen Quellen heruntergeladen und vor der Verwendung auf Integrität geprüft. Hierfür ist eine Internetverbindung erforderlich.</p>
+<br>
+<p>Der Download startet lautlos im Hintergrund, wenn NVDA gestartet wird und Komponenten fehlen. Nach Abschluss meldet NVDA: „ThaiOCRPerfectMaker-Komponenten sind bereit“. Wenn Sie vorher eine Konvertierung starten, zeigt das Fortschrittsfenster den Download-Fortschritt an und setzt die Konvertierung anschließend fort.</p>
+<br>
+<p>Wenn die Komponenten aktualisiert wurden, während NVDA lief, bittet NVDA Sie, NVDA neu zu starten und es erneut zu versuchen. Schlägt der Download fehl, fordert NVDA Sie auf, Ihre Internetverbindung zu prüfen und es erneut zu versuchen.</p>
+<br>
+<p>Die heruntergeladenen Komponenten, Ihre Einstellungen, Ihr Wörterbuch und der gespeicherte Fortschritt werden in Ihrem NVDA-Benutzerkonfigurationsordner unter „ChaiChaimee“ und darin „ThaiOCRPerfectMaker“ aufbewahrt. Beim Aktualisieren, Entfernen oder Neuinstallieren der Erweiterung werden diese Daten nicht gelöscht, sodass nichts erneut heruntergeladen werden muss.</p>
+</div>
+<br>
+
+<h3>Rechtschreibprüfung</h3>
+<div class="feature-item">
+<p>Wählen Sie eine Textdatei (.txt) oder Word-Datei (.docx) aus – in der Regel das Ergebnis einer Konvertierung – und drücken Sie Alt+Windows+O. Die Erweiterung sucht nach verdächtigen thailändischen Wörtern und öffnet das Fenster „Rechtschreibfehler“. Sie erkennt drei Arten von Problemen: Wörter, die das Wörterbuch nicht kennt, verstreute Symbole oder lose Zeichen sowie seltene Schreibweisen – also bekannte Wörter, die nur ein- oder zweimal vorkommen, während dasselbe Dokument sie an anderer Stelle weitaus häufiger anders schreibt.</p>
+<br>
+<p>Wird nichts Verdächtiges gefunden, sagt NVDA „Keine Rechtschreibfehler gefunden“. Andernfalls sagt NVDA die Anzahl der gefundenen verdächtigen Wörter an und öffnet das Fenster.</p>
+<br>
+<p><b>Schritt für Schritt:</b></p>
+<ol>
+<li>Wählen Sie die .txt- oder .docx-Datei im Datei-Explorer aus und drücken Sie Alt+Windows+O. Während der Prüfung hören Sie einen kurzen Signalton.</li>
+<li>Navigieren Sie in der Liste „Falsch geschriebene Wörter“ mit Pfeil hoch und Pfeil runter zwischen den Wörtern.</li>
+<li>Drücken Sie Tab zum Feld „Satz“, um die Seite, die Zeile, die Häufigkeit des Wortes und die vollständige Zeile zu lesen, in der es vorkommt. Bei einer seltenen Schreibweise wird zudem angegeben, welche Schreibweise im Dokument häufiger verwendet wird.</li>
+<li>Drücken Sie Tab zur Liste „Vorschläge“ und wählen Sie eine Schreibweise aus. Vorschläge bestehen ausschließlich aus Wörtern des Wörterbuchs. Gibt es keine, zeigt die Liste „Kein Vorschlag“ an.</li>
+<li>Drücken Sie die Eingabetaste, um das Wort zu korrigieren. Jedes Vorkommen des Wortes in der Datei wird geändert und die Datei sofort gespeichert. NVDA sagt „Korrigiert zu“ gefolgt von der neuen Schreibweise und der Anzahl verbleibender Wörter an.</li>
+<li>Wenn keiner der Vorschläge passt, geben Sie die richtige Schreibweise in das Eingabefeld ein und drücken Sie die Eingabetaste oder die Schaltfläche „Durch Text im Eingabefeld ersetzen“, die erscheint, sobald Text im Feld steht.</li>
+<li>Drücken Sie Escape oder die Schaltfläche „OK“, wenn Sie fertig sind.</li>
+</ol>
+<br>
+<p>Vor der ersten Änderung wird neben Ihrer Datei eine Sicherungskopie mit der Endung .bak erstellt. Akzeptierte Korrekturen werden gespeichert und bei späteren Konvertierungen automatisch angewendet, sofern sie passen.</p>
+</div>
+<br>
+
+<h3>Aktionen im Fenster „Rechtschreibfehler“</h3>
+<div class="feature-item">
+<p>Öffnen Sie die Schaltfläche „Aktionen“, drücken Sie die Anwendungstaste oder Umschalt+F10 in einer der beiden Listen oder nutzen Sie das Kontextmenü, um folgende Aktionen aufzurufen:</p>
+<br>
+<p><b>Ignorieren:</b> Markiert das Wort als richtig. Es wird gespeichert und in keinem Dokument mehr aufgelistet.</p>
+<br>
+<p><b>Aus dem Dokument entfernen:</b> Löscht das Wort an jeder Stelle in der Datei.</p>
+<br>
+<p><b>Zum Wörterbuch hinzufügen:</b> Fügt das Wort Ihrem eigenen Wörterbuch hinzu, sodass es bei Konvertierungen und künftigen Prüfungen akzeptiert wird.</p>
+<br>
+<p><b>Wörter, die 5-mal oder öfter vorkommen, zum Wörterbuch hinzufügen:</b> Fügt nach Ihrer Bestätigung jedes aufgelistete Wort hinzu, das fünfmal oder öfter auftritt. Ein so häufiges Wort ist höchstwahrscheinlich ein Name oder ein Fachbegriff. Das Dokument selbst wird nicht verändert.</p>
+<br>
+<p><b>Rechtschreibfehler-Bericht speichern:</b> Diese Schaltfläche schreibt alle aufgelisteten Wörter in eine Textdatei neben der geprüften Datei, benannt nach dem Muster book_spelling_errors.txt. Existiert dieser Name bereits, wird eine Nummer angehängt. Für jedes Wort führt der Bericht die Häufigkeit, die Vorschläge sowie Seite und Zeile jedes Vorkommens samt vollständiger Textzeile auf.</p>
+</div>
+<br>
+
+<h3>PDF-Schneider</h3>
+<div class="feature-item">
+<p>Der PDF-Schneider erstellt eine neue PDF-Datei aus ausgewählten Seiten einer PDF-Datei. Die Originaldatei wird niemals verändert. Die neue Datei wird im selben Ordner mit dem Zusatz _split gespeichert, zum Beispiel book_split.pdf, dann book_split_2.pdf usw.</p>
+<br>
+<p><b>Beispiel:</b> Um nur die Seiten 5 bis 10 sowie Seite 14 zu behalten, stellen Sie „Schneiden“ auf „Ausgewählte“, geben Sie „5-10, 14“ in das Feld „Seiten“ ein und stellen Sie „Behalten“ auf „Ausgewählte Seiten“.</p>
+<br>
+<p><b>Schritt für Schritt:</b></p>
+<ol>
+<li>Drücken Sie zweimal Alt+Windows+O, um die Einstellungen zu öffnen, und wählen Sie dann unter „Bereich“ den Eintrag „PDF-Schneider“. Legen Sie die Seiten wie unten unter „Einstellungen des PDF-Schneiders“ beschrieben fest und bestätigen Sie mit OK.</li>
+<li>Wählen Sie im Datei-Explorer die PDF-Datei aus.</li>
+<li>Drücken Sie dreimal Alt+Windows+O.</li>
+<li>Sie hören einen Signalton, und sobald die neue Datei bereit ist, sagt NVDA „Erstellt“ zusammen mit dem neuen Dateinamen und der Seitenanzahl an.</li>
+</ol>
+<br>
+<p>Wenn im Datei-Explorer keine PDF-Datei ausgewählt ist, sagt NVDA „Wählen Sie zuerst eine PDF-Datei im Datei-Explorer aus“. Wenn keine Seite ausgewählt wurde oder die Seiten in der Datei nicht existieren, weist NVDA Sie darauf hin und bittet Sie, die Einstellungen des PDF-Schneiders zu überprüfen.</p>
+</div>
+<br>
+
+<h3>OCR-Einstellungen</h3>
+<div class="feature-item">
+<p>Öffnen Sie die Einstellungen durch zweimaliges Drücken von Alt+Windows+O oder öffnen Sie die NVDA-Einstellungen und wählen Sie die Kategorie „ThaiOCRPerfectMaker“. Über die Auswahl „Bereich“ ganz oben wechseln Sie zwischen „OCR“ und „PDF-Schneider“. Der Bereich „OCR“ bietet folgende Optionen:</p>
+<br>
+<p><b>Speichern unter:</b> Text (.txt) oder Word (.docx). Standard ist Text. Word-Dateien verwenden die Schriftart Tahoma und das Seitenformat A4; Fußnoten werden in kleinerer Schriftgröße geschrieben.</p>
+<br>
+<p><b>Seitenzahlen hinzufügen:</b> Schreibt eine Seitenzeile, zum Beispiel „Page 12“, vor den Text jeder Seite. Standardmäßig aktiviert. Die Rechtschreibprüfung nutzt diese Zeilen, um Ihnen die Seite jedes Wortes mitzuteilen.</p>
+<br>
+<p><b>Seiten:</b> Alle, Bereich oder Ausgewählte. Bei „Bereich“ geben Sie „Von Seite“ und „Bis Seite“ ein. Ein leeres Feld „Von Seite“ bedeutet die erste Seite, ein leeres Feld „Bis Seite“ die letzte Seite. Bei „Ausgewählte“ geben Sie die Seitenliste ein, zum Beispiel 5, 10, 15 oder 3, 8-12. Liegen die Seiten nicht in der Datei, sagt NVDA „Der Seitenbereich liegt außerhalb der Datei“.</p>
+<br>
+<p><b>Zeilenumbrüche beibehalten:</b> Behält jede Zeile so bei, wie sie im Original gedruckt ist. Wenn diese Option deaktiviert ist, werden die Zeilen eines Absatzes zu einer Zeile zusammengefügt. Standardmäßig aktiviert.</p>
+<br>
+<p><b>Absätze einrücken:</b> Eine im Original eingerückte Zeile beginnt auch im Ergebnis mit einem Einzug. Standardmäßig aktiviert. „Einrücken mit“ wählt zwischen zwei Leerzeichen oder einem Tabulator.</p>
+<br>
+<p><b>Leerzeile zwischen Absätzen:</b> Fügt eine Leerzeile zwischen Absätzen ein. Standardmäßig aktiviert. Ein Absatz, der im Original auf einen großen Abstand folgt, erhält in einer Textdatei auch dann eine Leerzeile, wenn diese Option deaktiviert ist.</p>
+<br>
+<p><b>Symbole bereinigen:</b> Bereinigt Satzzeichen und Sonderzeichen: typografische Anführungszeichen, Auslassungspunkte, Leerzeichen vor und nach Satzzeichen, unsichtbare Zeichen sowie Zeilen, die nichts als verstreute Symbole enthalten. Standardmäßig aktiviert.</p>
+<br>
+<p><b>Kopf- und Fußzeilen entfernen:</b> Lässt lebende Kolumnentitel und Seitenzahlen weg, die oben oder unten auf jeder Seite gedruckt sind. Standardmäßig deaktiviert.</p>
+<br>
+<p><b>Spalten:</b> Automatisch oder Eine Spalte. Wählen Sie „Eine Spalte“ für Seiten mit einspaltigem Text, damit Zeilen niemals zwischen Spalten vertauscht werden.</p>
+<br>
+<p><b>Bild verbessern:</b> Aus, Automatisch oder Immer. Bereinigt schlechte Scans, indem Farbstiche und ungleichmäßige Beleuchtung entfernt sowie Kontrast und Schärfe verbessert werden. „Automatisch“ führt dies nur bei Seiten durch, die es benötigen. Standard ist Automatisch.</p>
+<br>
+<p><b>Genauigkeit:</b> Schnell, Normal, Hoch oder Höchste. „Schnell“ liest jede Seite einmal. „Normal“ liest nur unsichere Zeilen erneut. „Hoch“ liest jede Seite in drei Größen und vergleicht jede Zeile. „Höchste“ tut dasselbe in fünf Größen. „Hoch“ ist etwa dreimal und „Höchste“ etwa fünfmal langsamer als „Schnell“. Standard ist Höchste.</p>
+<br>
+<p><b>PDF-Auflösung (DPI):</b> Von 100 bis 400, Standard 200. Legt die Auflösung fest, mit der PDF-Seiten vor dem Lesen gerendert werden.</p>
+<br>
+<p><b>Speicherordner:</b> Der Ordner für die Ergebnisdatei. Lassen Sie das Feld leer, um neben der Originaldatei zu speichern. „Durchsuchen“ öffnet eine Ordnerauswahl.</p>
+<br>
+<p><b>Dateiname:</b> Ein Namensmuster für das Ergebnis. Sie können <code>{filename}</code> für den Originalnamen ohne Erweiterung, <code>{ext}</code> für die Originalerweiterung, <code>{date}</code> für das Datum als Jahr-Monat-Tag und <code>{time}</code> für die Uhrzeit als Stunde-Minute-Sekunde verwenden. Standard ist <code>{filename}</code>.</p>
+<br>
+<p><b>Datei nach Abschluss öffnen:</b> Öffnet das Ergebnis sofort nach dem Speichern. Standardmäßig deaktiviert.</p>
+<br>
+<p><b>Serifenlose Schriftarten (Kanit, Prompt):</b> Aktivieren Sie diese Option, wenn das Dokument in einer Schriftart ohne Schleifen wie Kanit oder Prompt gedruckt ist. Dabei wird ein zweites Erkennungsmodell verwendet, das speziell für diese Schriftarten entwickelt wurde. Standardmäßig deaktiviert.</p>
+<br>
+<p><b>Threads (1-4):</b> Wie viele Prozessor-Threads zum Lesen verwendet werden. Standard ist 1.</p>
+<br>
+<p><b>Vokale anhand des Dokuments korrigieren:</b> Die drei thailändischen Vokale mit oberen Zeichen werden von OCR häufig verwechselt. Diese Option vergleicht jede Erkennung mit der Schreibweise derselben Buchstaben im restlichen Dokument und korrigiert eindeutige Minderheiten. Standardmäßig aktiviert.</p>
+<br>
+<p><b>Thailändisches Wörterbuch verwenden:</b> Nutzt das thailändische Wörterbuch, um zwischen Lesevarianten zu wählen, Vokale zu reparieren, bekannte Fehler zu korrigieren und verdächtige Wörter zu zählen. Standardmäßig aktiviert.</p>
+<br>
+<p><b>Neue Wörter und Zum Wörterbuch hinzufügen:</b> Geben Sie neue Wörter ein – eines pro Zeile – und drücken Sie die Schaltfläche „Zum Wörterbuch hinzufügen“. NVDA sagt an, wie viele Wörter hinzugefügt wurden, wie viele bereits im Wörterbuch standen und wie viele ignoriert wurden, weil sie keine thailändischen Buchstaben enthalten. Ihre Wörter werden in Ihrer eigenen Wörterbuchdatei gespeichert.</p>
+<br>
+<p><b>Fußnoten konvertieren:</b> Erkennt die kleinen Anmerkungen am unteren Seitenrand und schreibt sie als eigene Absätze nach dem Seitentext. Standardmäßig aktiviert. Wenn deaktiviert, werden Fußnoten im Ergebnis ausgelassen.</p>
+</div>
+<br>
+
+<h3>Einstellungen des PDF-Schneiders</h3>
+<div class="feature-item">
+<p>Wählen Sie in den Einstellungen unter „Bereich“ den Eintrag „PDF-Schneider“, um diese Optionen anzuzeigen:</p>
+<br>
+<p><b>Schneiden:</b> Bereich oder Ausgewählte. Bei „Bereich“ geben Sie „Von Seite“ und „Bis Seite“ ein. Ein leeres Feld „Von Seite“ bedeutet die erste Seite, ein leeres Feld „Bis Seite“ die letzte Seite. Bei „Ausgewählte“ geben Sie die Seiten ein, zum Beispiel 5-10, 14, 20.</p>
+<br>
+<p><b>Behalten:</b> „Ausgewählte Seiten“ sorgt dafür, dass die neue Datei nur die von Ihnen benannten Seiten enthält. „Alle außer ausgewählten“ sorgt dafür, dass die neue Datei alle übrigen Seiten enthält.</p>
+</div>
+<br>
+
+<h3>Wie die Erweiterung das beste Ergebnis erzielt</h3>
+<div class="feature-item">
+<p>Ist die Genauigkeit auf Normal, Hoch oder Höchste eingestellt, werden zweifelhafte Zeilen in anderen Größen erneut gelesen und das beste Ergebnis wird ausgewählt. Zeilen gelten als zweifelhaft, wenn die Engine unsicher ist, wenn Zeichen in einer unmöglichen Reihenfolge stehen, wenn Buchstaben für die Breite der Zeile zu fehlen scheinen oder wenn das Wörterbuch viele der Buchstaben nicht kennt.</p>
+<br>
+<p>Nachdem alle Seiten eingelesen wurden, werden die Schreibweisen anhand des gesamten Dokuments abgeglichen. Vokale werden über das restliche Dokument abgestimmt, das Wörterbuch repariert Vokale, bekannte Fehler werden korrigiert, und Wörter, die ein- oder zweimal vorkommen, werden berichtigt, wenn genau eine kleine Änderung ein Wörterbuchwort ergibt, das im Dokument an anderer Stelle verwendet wird. Korrekturen, die Sie im Fenster „Rechtschreibfehler“ akzeptieren, werden diesen bekannten Fehlern hinzugefügt.</p>
+<br>
+<p>Die Konvertierung arbeitet mit niedriger Priorität im Hintergrund, sodass Sie Ihren Computer währenddessen weiter nutzen können.</p>
+</div>
+<br>
+
+</div>
+<br>
+
+<div class="section">
+<h2>Danksagungen</h2>
+<br>
+<p>Herzlicher Dank gilt den Entwicklern des Projekts Open Thai OCR 2.0, iApp Technology und dem OpenThai-Team für die Erstellung dieses freien und offenen thailändischen OCR-Modells. ThaiOCRPerfectMaker baut auf ihrer Arbeit auf – ohne sie gäbe es diese Erweiterung nicht.</p>
+<br>
+<p>Open Thai OCR 2.0: https://iapp.co.th/en/openmodels/openthai2p0-ocr-text</p>
+<p>Hugging Face: https://huggingface.co/iapp/OpenThai2.0-OCR-Text</p>
+</div>
+
+<br><br>
+<h2>Unterstützen Sie mich</h2>
+    <p>Wenn Ihnen dieses Werkzeug das Leben erleichtert hat, unterstützen Sie das nächste Update gerne mit einer kleinen Spende.</p>
+<br>
+<p>
+  <a href="https://buy.stripe.com/dRm9AU1xQ3Ds22N6VK1VK01">
+    <img src="https://img.shields.io/badge/Donate-Support%20Me-blue?style=for-the-badge&logo=stripe" alt="Unterstützen Sie mich">
+  </a>
+</p>
+<br>
+<p>Ihre Unterstützung bedeutet mir die Welt. Lassen Sie uns gemeinsam etwas Großartiges schaffen</p>
+<br>
+  <div class="footer-note">
+<p>&copy; 2026 Chai Chaimee NVDA-Erweiterung, veröffentlicht unter GNU GPL</p>
+</div>
+
+</div> <!-- End container -->
+</body>
+</html>

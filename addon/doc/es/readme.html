@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Complemento ThaiOCRPerfectMaker para NVDA</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: #fff;
+    padding: 20px 40px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+h1, h2, h3 {
+    text-align: center;
+}
+b {
+    font-weight: bold;
+}
+.section {
+    margin-bottom: 30px;
+}
+.nvda-logo {
+    display: block;
+    margin: 0 auto 20px;
+    width: 120px;
+    height: auto;
+}
+.hotkey {
+    background: #f8f9fa;
+    border-left: 4px solid #3498db;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+}
+.tap-explanation {
+    background: #e8f4fc;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+.feature-item {
+    margin: 15px 0;
+    padding-left: 10px;
+}
+.note {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="section">
+    <img src="https://www.nvaccess.org/files/nvda/documentation/userGuide/images/nvda.ico" alt="Logotipo de NVDA" class="nvda-logo">
+    <h1>ThaiOCRPerfectMaker</h1>
+    <br>
+    <p style="text-align: center;">Lee texto en tailandés desde archivos PDF e imágenes, guárdalo como archivo de texto o Word, revisa la ortografía y recorta páginas PDF, todo desde un solo atajo.</p>
+</div>
+<br>
+<div class="section">
+    <p style="text-align: center;"><b>Autor:</b> chai chaimee</p>
+    <p style="text-align: center;"><b>URL:</b> https://github.com/chaichaimee/ThaiOCRPerfectMaker</p>
+</div>
+<br>
+
+<div class="section">
+<h2>Introducción</h2>
+<br>
+<p>ThaiOCRPerfectMaker convierte el texto en tailandés de archivos PDF e imágenes en un archivo de texto o de Word que puedes leer, buscar y editar. Utiliza el motor Open Thai OCR y funciona en segundo plano, por lo que NVDA sigue respondiendo mientras se realiza una conversión.</p>
+<br>
+<p>Solo necesitas un atajo. Púlsalo sobre un archivo en el Explorador de archivos o en cualquier otro lugar para elegir un archivo. El mismo atajo también revisa la ortografía de un archivo de texto o Word terminado y recorta páginas de un archivo PDF.</p>
+<br>
+<p>Los documentos largos no son ningún problema. Puedes pausar una conversión, detenerla y continuarla más tarde; además, el complemento compara cuidadosamente varias lecturas de cada línea y utiliza un diccionario tailandés para ofrecerte el resultado más preciso.</p>
+</div>
+<br>
+
+<div class="section">
+<h2>Teclas rápidas</h2>
+<br>
+<div class="hotkey">
+<b>Alt+Windows+O</b><br>
+Una pulsación: Convertir el archivo PDF o de imagen seleccionado a un archivo de texto o Word, o revisar la ortografía del archivo de texto o Word seleccionado<br>
+Doble pulsación: Abrir las opciones de ThaiOCRPerfectMaker<br>
+Triple pulsación: Recortar el archivo PDF seleccionado con el Cortador de PDF
+</div>
+<br>
+<p>El atajo puede cambiarse en el diálogo Gestos de entrada de NVDA, dentro de la categoría llamada ThaiOCRPerfectMaker. El complemento no se ejecuta en pantallas seguras.</p>
+</div>
+<br>
+
+<div class="section">
+<h2>Características</h2>
+<br>
+
+<h3>Convertir un archivo PDF o de imagen</h3>
+<div class="feature-item">
+<p>El complemento lee texto en tailandés desde archivos PDF y desde estos tipos de imagen: PNG, JPG, JPEG, BMP, TIFF (incluidos los archivos de varias páginas), WebP, JP2 y PGM, PPM, PBM. El resultado se guarda como archivo de texto (.txt) o como archivo de Word (.docx), según lo elijas en las opciones.</p>
+<br>
+<p><b>Ejemplo:</b> Se selecciona un libro escaneado llamado book.pdf en el Explorador de archivos. Tras la conversión, aparece book.txt en la misma carpeta, con una línea de página («Page») antes del texto de cada página.</p>
+<br>
+<p><b>Paso a paso:</b></p>
+<ol>
+<li>Abre el Explorador de archivos y selecciona el archivo PDF o de imagen.</li>
+<li>Pulsa Alt+Windows+O una vez.</li>
+<li>Se abrirá una ventana de progreso. Espera mientras se leen las páginas una por una.</li>
+<li>Cuando finalice la conversión, escucharás dos pitidos y NVDA anunciará cuántas páginas se convirtieron y dónde se guardó el resultado.</li>
+<li>Abre el archivo resultante. Si activaste «Abrir archivo al finalizar», se abrirá automáticamente.</li>
+</ol>
+</div>
+<br>
+
+<h3>Elegir un archivo desde cualquier lugar</h3>
+<div class="feature-item">
+<p>Si el Explorador de archivos no es la ventana activa o el elemento seleccionado no es un archivo compatible, se abre el diálogo «Elegir un archivo PDF o de imagen». Puede mostrar PDF e imágenes juntos, solo archivos PDF o solo imágenes. Comienza en la carpeta del último archivo que convertiste. Si pulsas el atajo mientras hay una carpeta seleccionada en el Explorador de archivos, el diálogo comienza en esa carpeta.</p>
+<br>
+<p>Si el tipo de archivo elegido no es compatible, NVDA te indicará que elijas un archivo PDF, PNG, JPG, BMP o TIFF.</p>
+</div>
+<br>
+
+<h3>Ventana de progreso, pausa y detención</h3>
+<div class="feature-item">
+<p>Mientras se convierte un archivo, una ventana de progreso muestra una lista llamada «Detalles del progreso». El primer elemento es el nombre del archivo y el segundo elemento es la página actual y el porcentaje, por ejemplo: «Página 3 de 20, 15%». Pulsa Flecha arriba y Flecha abajo para leerlos. Debajo de la lista hay una barra de progreso y dos botones.</p>
+<br>
+<p><b>Pausar:</b> Primero se termina de leer la página en curso y luego la conversión queda en espera. El botón cambia a «Reanudar». Púlsalo de nuevo para continuar.</p>
+<br>
+<p><b>Detener:</b> Detiene la conversión. Se conservan las páginas que ya se han terminado. La tecla Escape y el botón cerrar de la ventana funcionan igual que Detener.</p>
+<br>
+<p>Si pulsas Alt+Windows+O mientras hay una conversión en marcha, NVDA indica que ya se está convirtiendo un archivo y trae la ventana de progreso al frente. Cuando finaliza la conversión, el foco vuelve a la ventana en la que estabas trabajando.</p>
+</div>
+<br>
+
+<h3>Continuar una conversión detenida</h3>
+<div class="feature-item">
+<p>Las páginas terminadas se guardan en tu equipo mientras se ejecuta la conversión, de modo que un libro largo nunca se pierde si detienes el proceso, se cierra NVDA o se apaga el ordenador.</p>
+<br>
+<p><b>Paso a paso:</b></p>
+<ol>
+<li>Detén la conversión o deja que se interrumpa.</li>
+<li>Más tarde, vuelve a elegir el mismo archivo con Alt+Windows+O.</li>
+<li>Aparecerá una pregunta: «¿Continuar la conversión?». Te indica cuántas páginas ya están convertidas y desde qué página continuaría.</li>
+<li>Elige «Sí» para continuar desde esa página, o «No» para descartar el progreso guardado y empezar de nuevo.</li>
+</ol>
+<br>
+<p>El progreso guardado solo se ofrece cuando el archivo no ha cambiado y los ajustes de lectura son los mismos que antes: Precisión, Resolución PDF, Mejorar imagen, Usar diccionario tailandés, Fuentes sin remates y las páginas a convertir. Los ajustes que solo cambian el aspecto del resultado, como «Guardar como» o «Conservar saltos de línea», pueden modificarse libremente antes de continuar.</p>
+</div>
+<br>
+
+<h3>Cuando finaliza la conversión</h3>
+<div class="feature-item">
+<p>Escucharás dos pitidos y NVDA dirá «Conversión completada» junto con el número de páginas y la ruta completa del archivo guardado.</p>
+<br>
+<p>Si el nombre de archivo ya está en uso, el archivo nuevo recibe un número: book (2).txt, book (3).txt, y así sucesivamente, para no sobrescribir nada. Si no se puede escribir en la carpeta de guardado elegida, el resultado se guarda en una carpeta «results» dentro de la carpeta de datos del complemento y NVDA anuncia esa ruta.</p>
+<br>
+<p>Si el diccionario encuentra palabras que parecen mal escritas, NVDA también te indica cuántas palabras sospechosas hay y te recuerda que selecciones el archivo resultante y pulses Alt+Windows+O para revisarlas.</p>
+</div>
+<br>
+
+<h3>Configuración inicial</h3>
+<div class="feature-item">
+<p>Los componentes de OCR no vienen dentro del paquete del complemento. Se descargan una sola vez desde sus fuentes oficiales y se verifica su integridad antes de usarlos. Esto requiere conexión a Internet.</p>
+<br>
+<p>La descarga comienza silenciosamente en segundo plano cuando se inicia NVDA y falta algún componente. Al finalizar, NVDA anuncia: «Los componentes de ThaiOCRPerfectMaker están listos». Si inicias una conversión antes de que termine, la ventana de progreso muestra el avance de la descarga y continúa con la conversión después.</p>
+<br>
+<p>Si los componentes se actualizaron mientras NVDA estaba en ejecución, NVDA te pedirá que reinicies NVDA y lo intentes de nuevo. Si la descarga falla, NVDA te indicará que compruebes la conexión a Internet y vuelvas a intentarlo.</p>
+<br>
+<p>Los componentes descargados, tus ajustes, tu diccionario y el progreso guardado se conservan en tu carpeta de configuración de usuario de NVDA, dentro de «ChaiChaimee» y luego «ThaiOCRPerfectMaker». Actualizar, eliminar o reinstalar el complemento no los borra, por lo que no hay que volver a descargar nada.</p>
+</div>
+<br>
+
+<h3>Revisión ortográfica</h3>
+<div class="feature-item">
+<p>Selecciona un archivo de texto (.txt) o un archivo de Word (.docx), normalmente el resultado de una conversión, y pulsa Alt+Windows+O. El complemento busca palabras tailandesas sospechosas y abre la ventana «Errores ortográficos». Detecta tres tipos de problemas: palabras que el diccionario no conoce, símbolos sueltos o marcas aisladas, y grafías poco frecuentes, que son palabras conocidas que aparecen solo una o dos veces cuando el mismo documento las escribe de otra forma con mucha mayor frecuencia.</p>
+<br>
+<p>Si no se encuentra nada sospechoso, NVDA dice «No se encontraron errores ortográficos». De lo contrario, NVDA anuncia cuántas palabras sospechosas se encontraron y se abre la ventana.</p>
+<br>
+<p><b>Paso a paso:</b></p>
+<ol>
+<li>Selecciona el archivo .txt o .docx en el Explorador de archivos y pulsa Alt+Windows+O. Escucharás un pitido breve mientras se revisa el archivo.</li>
+<li>En la lista «Palabras mal escritas», pulsa Flecha arriba y Flecha abajo para moverte entre las palabras.</li>
+<li>Pulsa Tab hasta el campo «Oración» para leer la página, la línea, cuántas veces se encontró la palabra y la línea completa donde aparece. En el caso de una grafía poco frecuente, también indica qué grafía usa el documento con más frecuencia.</li>
+<li>Pulsa Tab hasta la lista «Sugerencias» y elige una grafía. Las sugerencias se elaboran únicamente con palabras del diccionario. Si no hay ninguna, la lista dice «Sin sugerencias».</li>
+<li>Pulsa Intro para corregir la palabra. Se cambia cada lugar donde aparece la palabra en el archivo y este se guarda al instante. NVDA anuncia «Corregido a» seguido de la nueva grafía y cuántas palabras quedan.</li>
+<li>Si ninguna sugerencia es correcta, escribe la grafía adecuada en el cuadro de edición y pulsa Intro, o pulsa el botón «Reemplazar con el texto del cuadro de edición», que aparece mientras el cuadro contiene texto.</li>
+<li>Pulsa Escape o el botón «Aceptar» cuando hayas terminado.</li>
+</ol>
+<br>
+<p>Antes del primer cambio, se crea una copia de seguridad de tu archivo junto a él añadiendo .bak al nombre. Las correcciones que aceptes se recuerdan y se aplican automáticamente en conversiones posteriores cuando corresponda.</p>
+</div>
+<br>
+
+<h3>Acciones en la ventana Errores ortográficos</h3>
+<div class="feature-item">
+<p>Abre el botón «Acciones», pulsa la tecla Aplicaciones o Mayús+F10 en cualquiera de las listas, o usa el menú contextual para obtener estas acciones:</p>
+<br>
+<p><b>Ignorar:</b> Marca la palabra como correcta. Se recuerda y no vuelve a aparecer en ningún documento.</p>
+<br>
+<p><b>Eliminar del documento:</b> Borra la palabra de todos los lugares del archivo.</p>
+<br>
+<p><b>Añadir al diccionario:</b> Añade la palabra a tu propio diccionario, de modo que las conversiones y revisiones posteriores la acepten.</p>
+<br>
+<p><b>Añadir al diccionario las palabras encontradas 5 o más veces:</b> Tras confirmar, añade cada palabra de la lista que aparezca cinco o más veces. Una palabra que aparece tan a menudo es muy probablemente un nombre propio o un término especial. El documento en sí no se modifica.</p>
+<br>
+<p><b>Guardar informe de errores ortográficos:</b> Este botón escribe todas las palabras de la lista en un archivo de texto junto al archivo revisado, con un nombre como book_spelling_errors.txt. Si ese nombre ya existe, se añade un número. Para cada palabra, el informe detalla cuántas veces aparece, las sugerencias, y la página y línea de cada aparición junto con la línea completa de texto.</p>
+</div>
+<br>
+
+<h3>Cortador de PDF</h3>
+<div class="feature-item">
+<p>El Cortador de PDF crea un nuevo archivo PDF a partir de algunas páginas de un archivo PDF. El archivo original nunca se modifica. El archivo nuevo se guarda en la misma carpeta añadiendo _split al nombre, por ejemplo book_split.pdf, luego book_split_2.pdf, y así sucesivamente.</p>
+<br>
+<p><b>Ejemplo:</b> Para conservar solo las páginas 5 a 10 y la página 14, establece «Cortar» en «Seleccionadas», escribe «5-10, 14» en el campo «Páginas» y establece «Conservar» en «Páginas seleccionadas».</p>
+<br>
+<p><b>Paso a paso:</b></p>
+<ol>
+<li>Pulsa Alt+Windows+O dos veces para abrir las opciones y elige «Cortador de PDF» en la selección «Sección». Configura las páginas como se describe más abajo en «Opciones del Cortador de PDF» y confirma con Aceptar.</li>
+<li>En el Explorador de archivos, selecciona el archivo PDF.</li>
+<li>Pulsa Alt+Windows+O tres veces.</li>
+<li>Escucharás un pitido y, cuando el nuevo archivo esté listo, NVDA dirá «Creado» junto con el nombre del nuevo archivo y el número de páginas que contiene.</li>
+</ol>
+<br>
+<p>Si no hay ningún archivo PDF seleccionado en el Explorador de archivos, NVDA dice «Seleccione primero un archivo PDF en el Explorador de archivos». Si no se seleccionó ninguna página o las páginas no existen en el archivo, NVDA te lo indica y te pide que revises las opciones del Cortador de PDF.</p>
+</div>
+<br>
+
+<h3>Opciones de OCR</h3>
+<div class="feature-item">
+<p>Abre las opciones pulsando dos veces Alt+Windows+O, o abre las preferencias de NVDA y elige la categoría «ThaiOCRPerfectMaker». El selector «Sección» en la parte superior alterna entre «OCR» y «Cortador de PDF». La sección OCR incluye estas opciones:</p>
+<br>
+<p><b>Guardar como:</b> Texto (.txt) o Word (.docx). El valor predeterminado es Texto. Los archivos de Word usan la fuente Tahoma y páginas A4, y las notas al pie se escriben en un tamaño menor.</p>
+<br>
+<p><b>Añadir números de página:</b> Escribe una línea de página, por ejemplo «Page 12», antes del texto de cada página. Activado de forma predeterminada. La revisión ortográfica usa estas líneas para indicarte la página de cada palabra.</p>
+<br>
+<p><b>Páginas:</b> Todas, Intervalo o Seleccionadas. Con «Intervalo», escribe «Desde la página» y «Hasta la página». Dejar «Desde la página» vacío significa la primera página y dejar «Hasta la página» vacío significa la última página. Con «Seleccionadas», escribe la lista de páginas, por ejemplo 5, 10, 15 o 3, 8-12. Si las páginas no están en el archivo, NVDA dice «El intervalo de páginas está fuera del archivo».</p>
+<br>
+<p><b>Conservar saltos de línea:</b> Mantiene cada línea tal como está impresa en el original. Cuando está desactivada, las líneas de un párrafo se unen en una sola línea. Activado de forma predeterminada.</p>
+<br>
+<p><b>Sangrar párrafos:</b> Una línea con sangría en el original comienza con sangría en el resultado. Activado de forma predeterminada. «Sangrar con» permite elegir dos espacios o una tabulación.</p>
+<br>
+<p><b>Línea en blanco entre párrafos:</b> Coloca una línea vacía entre párrafos. Activado de forma predeterminada. Un párrafo que sigue a un espacio grande en el original sigue recibiendo una línea vacía en un archivo de texto aunque esta opción esté desactivada.</p>
+<br>
+<p><b>Limpiar símbolos:</b> Ordena la puntuación y los caracteres especiales: comillas tipográficas, puntos suspensivos, espacios antes y después de la puntuación, caracteres invisibles y filas que solo contienen símbolos sueltos. Activado de forma predeterminada.</p>
+<br>
+<p><b>Eliminar encabezados y pies de página:</b> Omite los títulos corrientes y los números de página impresos en la parte superior o inferior de cada página. Desactivado de forma predeterminada.</p>
+<br>
+<p><b>Columnas:</b> Automático o Una columna. Elige «Una columna» para páginas con una sola columna de texto para que nunca se intercambien líneas entre columnas.</p>
+<br>
+<p><b>Mejorar imagen:</b> Desactivado, Automático o Siempre. Limpia escaneos deficientes eliminando dominantes de color e iluminación irregular y mejorando el contraste y la nitidez. «Automático» lo hace solo en las páginas que lo necesitan. El valor predeterminado es Automático.</p>
+<br>
+<p><b>Precisión:</b> Rápida, Normal, Alta o Máxima. «Rápida» lee cada página una vez. «Normal» vuelve a leer solo las líneas dudosas. «Alta» lee cada página en tres tamaños y compara cada línea. «Máxima» hace lo mismo en cinco tamaños. «Alta» es unas tres veces más lenta y «Máxima» unas cinco veces más lenta que «Rápida». El valor predeterminado es Máxima.</p>
+<br>
+<p><b>Resolución PDF (PPP):</b> De 100 a 400; predeterminado 200. Establece la resolución usada para dibujar las páginas PDF antes de leerlas.</p>
+<br>
+<p><b>Carpeta de guardado:</b> La carpeta para el archivo resultante. Déjala vacía para guardar junto al archivo original. «Examinar» abre un selector de carpetas.</p>
+<br>
+<p><b>Nombre de archivo:</b> Un patrón de nombre para el resultado. Puedes usar <code>{filename}</code> para el nombre original sin extensión, <code>{ext}</code> para la extensión original, <code>{date}</code> para la fecha como año-mes-día y <code>{time}</code> para la hora como hora-minuto-segundo. El valor predeterminado es <code>{filename}</code>.</p>
+<br>
+<p><b>Abrir archivo al finalizar:</b> Abre el resultado en cuanto se guarda. Desactivado de forma predeterminada.</p>
+<br>
+<p><b>Fuentes sin remates (Kanit, Prompt):</b> Activa esta opción cuando el documento esté impreso en una fuente sin bucles, como Kanit o Prompt. Utiliza un segundo modelo de lectura diseñado para esas fuentes. Desactivado de forma predeterminada.</p>
+<br>
+<p><b>Hilos (1-4):</b> Cuántos hilos del procesador se usan para la lectura. El valor predeterminado es 1.</p>
+<br>
+<p><b>Corregir vocales según el documento:</b> Las tres vocales tailandesas con signos superiores suelen confundirse en el OCR. Esta opción compara cada lectura con la forma en que el resto del documento escribe las mismas letras y corrige la minoría evidente. Activado de forma predeterminada.</p>
+<br>
+<p><b>Usar diccionario tailandés:</b> Utiliza el diccionario tailandés para elegir entre lecturas, reparar vocales, corregir errores conocidos y contar las palabras sospechosas. Activado de forma predeterminada.</p>
+<br>
+<p><b>Palabras nuevas y Añadir al diccionario:</b> Escribe palabras nuevas, una por línea, y pulsa el botón «Añadir al diccionario». NVDA indica cuántas palabras se añadieron, cuántas ya estaban en el diccionario y cuántas se ignoraron por no tener letras tailandesas. Tus palabras se guardan en tu propio archivo de diccionario.</p>
+<br>
+<p><b>Convertir notas al pie:</b> Localiza las notas pequeñas al final de una página y las escribe como párrafos separados después del texto de la página. Activado de forma predeterminada. Cuando está desactivada, las notas al pie se omiten en el resultado.</p>
+</div>
+<br>
+
+<h3>Opciones del Cortador de PDF</h3>
+<div class="feature-item">
+<p>Elige «Cortador de PDF» en la selección «Sección» de las opciones para ver estas alternativas:</p>
+<br>
+<p><b>Cortar:</b> Intervalo o Seleccionadas. Con «Intervalo», escribe «Desde la página» y «Hasta la página». Dejar «Desde la página» vacío significa la primera página y dejar «Hasta la página» vacío significa la última página. Con «Seleccionadas», escribe las páginas, por ejemplo 5-10, 14, 20.</p>
+<br>
+<p><b>Conservar:</b> «Páginas seleccionadas» hace que el nuevo archivo contenga solo las páginas que indicaste. «Todas excepto las seleccionadas» hace que el nuevo archivo contenga todas las demás páginas.</p>
+</div>
+<br>
+
+<h3>Cómo logra el complemento el mejor resultado</h3>
+<div class="feature-item">
+<p>Con la Precisión establecida en Normal, Alta o Máxima, las líneas dudosas se vuelven a leer en otros tamaños y se elige la mejor lectura. Las líneas son dudosas cuando el motor no está seguro, cuando las marcas están en un orden imposible, cuando parecen faltar letras para el ancho de la línea o cuando el diccionario no reconoce muchas de las letras.</p>
+<br>
+<p>Una vez leídas todas las páginas, la ortografía se ajusta utilizando todo el documento. Las vocales se deciden por votación respecto al resto del documento, el diccionario repara vocales, se corrigen errores conocidos y las palabras que aparecen una o dos veces se corrigen cuando exactamente un pequeño cambio produce una palabra del diccionario que el documento usa en otra parte. Las correcciones que aceptas en la ventana «Errores ortográficos» se añaden a estos errores conocidos.</p>
+<br>
+<p>La conversión funciona con prioridad baja en segundo plano, por lo que puedes seguir usando tu equipo mientras se ejecuta.</p>
+</div>
+<br>
+
+</div>
+<br>
+
+<div class="section">
+<h2>Agradecimientos</h2>
+<br>
+<p>Sincero agradecimiento a los desarrolladores del proyecto Open Thai OCR 2.0, iApp Technology y el equipo OpenThai, por crear este modelo de OCR tailandés libre y abierto. ThaiOCRPerfectMaker se basa en su trabajo y sin él este complemento no existiría.</p>
+<br>
+<p>Open Thai OCR 2.0: https://iapp.co.th/en/openmodels/openthai2p0-ocr-text</p>
+<p>Hugging Face: https://huggingface.co/iapp/OpenThai2.0-OCR-Text</p>
+</div>
+
+<br><br>
+<h2>Apóyame</h2>
+    <p>Si esta herramienta te ha facilitado la vida, considera impulsar la próxima actualización con una pequeña donación.</p>
+<br>
+<p>
+  <a href="https://buy.stripe.com/dRm9AU1xQ3Ds22N6VK1VK01">
+    <img src="https://img.shields.io/badge/Donate-Support%20Me-blue?style=for-the-badge&logo=stripe" alt="Apóyame">
+  </a>
+</p>
+<br>
+<p>Tu apoyo significa el mundo para mí. Construyamos juntos algo grandioso</p>
+<br>
+  <div class="footer-note">
+<p>&copy; 2026 Complemento para NVDA de Chai Chaimee publicado bajo GNU GPL</p>
+</div>
+
+</div> <!-- End container -->
+</body>
+</html>
