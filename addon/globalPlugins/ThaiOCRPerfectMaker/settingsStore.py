@@ -21,6 +21,7 @@ _MAX_LISTED_PAGES = 5000
 
 DEFAULTS = {
 	"outputFormat": "txt",
+	"keepLayout": False,
 	"addPageNumbers": True,
 	"keepLineBreaks": True,
 	"blankLinesBetweenParagraphs": False,
@@ -36,6 +37,7 @@ DEFAULTS = {
 	"pageFrom": "",
 	"pageTo": "",
 	"pageList": "",
+	"keepPageNumbers": False,
 	"resultFolder": "",
 	"resultName": "{filename}",
 	"autoOpen": False,

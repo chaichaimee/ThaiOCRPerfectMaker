@@ -189,13 +189,13 @@ class SpellDialog(wx.Dialog):
 			# Translators: Spoken when a correction is asked for a word without any suggestion.
 			ui.message(_("No suggestion for this word"))
 			return
-		if spelling == issue.word:
+		if spelling == issue.word and not issue.rewrite:
 			# Translators: Spoken when the text typed in the edit field is the same as the misspelled word.
 			ui.message(_("The edit field holds the same spelling"))
 			return
 		if not self._writeEdits(spellCheck.editsFor([issue], {issue.word: spelling})):
 			return
-		if issue.kind == spellCheck.KIND_UNKNOWN:
+		if issue.kind == spellCheck.KIND_UNKNOWN and not issue.rewrite:
 			corrections.learn(issue.word, spelling)
 		self._confirm()
 		self._rebuild(self.wordList.GetSelection())

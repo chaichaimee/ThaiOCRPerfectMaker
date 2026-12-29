@@ -63,6 +63,7 @@ class Issue:
 		self.context = ("", "")
 		self.note = None  # (frequent spelling, how often the document uses it) for KIND_RARE
 		self.typed = None  # spelling the user typed in the Edit window when it is only a hint for the listed word
+		self.rewrite = False  # the places hold text (with spaces) that differs from the word: a correction must still be written
 
 	@property
 	def count(self):
@@ -104,7 +105,15 @@ class Document:
 			self._xml = archive.read("word/document.xml").decode("utf-8")
 		self._spans = []
 		self.paragraphs = []
+		self._sectionPages = []
+		page = 1
 		for match in self._PARAGRAPH.finditer(self._xml):
+			# A page starts at a page break or after a section ends.
+			if "<w:pageBreakBefore/>" in match.group():
+				page += 1
+			self._sectionPages.append(page)
+			if "<w:sectPr" in match.group():
+				page += 1
 			nodes = [html.unescape(node.group(2)) for node in self._TEXT_NODE.finditer(match.group())]
 			self._spans.append((match.start(), match.end()))
 			self.paragraphs.append("".join(nodes))
@@ -113,7 +122,11 @@ class Document:
 		]
 
 	def pageOf(self, index):
-		"""The page a paragraph belongs to, from the Page N lines the OCR result holds; 0 when there are none."""
+		"""The page a paragraph belongs to, from the Page N lines the OCR result holds; 0 when there are none.
+		A Word result with several pages gives the number counted from its breaks."""
+		sectionPages = getattr(self, "_sectionPages", None)
+		if sectionPages and sectionPages[-1] > 1:
+			return sectionPages[index]
 		for position in range(index, -1, -1):
 			match = _PAGE_LINE.match(self.paragraphs[position])
 			if match:
@@ -371,6 +384,8 @@ def findIssues(document, ignored=()):
 		text = document.paragraphs[index]
 		if kind == KIND_UNKNOWN:
 			repair = _refineWindow(text, start, end, taken.get(index, 0))
+			if repair is not None and _cutsKnownWord(text, start + repair[0], end + repair[1]):
+				repair = (0, 0)  # keep the unknown stretch itself; the user widens it in the Edit window
 			if repair is not None:
 				start += repair[0]
 				end += repair[1]
@@ -785,19 +800,87 @@ def suggest(word, before, after, corpus):
 	return chosen[:_MAX_SUGGESTIONS]
 
 
+def _growOne(text, start, end, before, after, loose):
+	"""(first, last) of the place stretched by the letters before and after it, or None when the text around differs.
+
+	With loose set, spaces in the document between the letters are skipped and become part of the place: OCR often
+	puts a space inside a word, so the typed letters are found across that space.
+	"""
+	first = start
+	for char in reversed(before):
+		while loose and first > 0 and text[first - 1] in _GAP_CHARS:
+			first -= 1
+		if first <= 0 or text[first - 1] != char:
+			return None
+		first -= 1
+	last = end
+	for char in after:
+		while loose and last < len(text) and text[last] in _GAP_CHARS:
+			last += 1
+		if last >= len(text) or text[last] != char:
+			return None
+		last += 1
+	return first, last
+
+
+def _cutsKnownWord(text, first, last):
+	"""True when either edge of the stretch falls inside a word of the dictionary that the scan found there."""
+	for start, end, known in dictionary.scanSegments(text):
+		if known and (start < first < end or start < last < end):
+			return True
+	return False
+
+
 def _grownPlaces(document, places, before, after):
-	"""The places stretched by the letters before and after them, or None when the text around any place differs."""
+	"""The places stretched by the letters before and after them, or None when no place has that text around it.
+
+	A place whose surroundings differ (the same stretch damaged in another way) is left out of the result, not
+	allowed to block the others: a name seen a hundred times is read slightly differently in a few of them.
+	"""
 	grown = []
 	lastEnd = {}
 	for index, start, end in sorted(places):
 		text = document.paragraphs[index]
-		first = start - len(before)
-		last = end + len(after)
-		if first < lastEnd.get(index, 0) or first < 0 or text[first:start] != before or text[end:last] != after:
-			return None
-		lastEnd[index] = last
-		grown.append((index, first, last))
-	return grown
+		span = _growOne(text, start, end, before, after, False) or _growOne(text, start, end, before, after, True)
+		if span is None or span[0] < lastEnd.get(index, 0):
+			continue
+		lastEnd[index] = span[1]
+		grown.append((index, span[0], span[1]))
+	return grown or None
+
+
+_GAP_CHARS = " \t\u00a0"
+
+
+def _relocatedPlaces(document, places, spelling):
+	"""The places moved to where the typed spelling stands in the same paragraph, or None when it stands nowhere near.
+
+	The user may type the word as it really is on the line even when the listed stretch was cut in the wrong place
+	(it started too late and ended inside the next word). The typed text is searched around each place, across spaces,
+	and the place that overlaps it most is taken.
+	"""
+	moved = []
+	lastEnd = {}
+	for index, start, end in sorted(places):
+		text = document.paragraphs[index]
+		best = None
+		for first in range(max(0, start - len(spelling)), min(len(text), end + 1)):
+			if text[first] != spelling[0]:
+				continue
+			rest = _growOne(text, first + 1, first + 1, "", spelling[1:], True)
+			span = None if rest is None else (first, rest[1])
+			if span is None or span[0] < lastEnd.get(index, 0):
+				continue
+			overlap = min(end, span[1]) - max(start, span[0])
+			if overlap < 0:
+				continue
+			rank = (overlap, -abs(span[0] - start))
+			if best is None or rank > best[0]:
+				best = (rank, span)
+		if best is not None:
+			lastEnd[index] = best[1][1]
+			moved.append((index, best[1][0], best[1][1]))
+	return moved or None
 
 
 def reconsider(document, issue, spelling):
@@ -818,14 +901,23 @@ def reconsider(document, issue, spelling):
 		# The listed stretch holds more than the word: the places shrink to the typed part of it.
 		issue.places = [(index, start + inside, start + inside + len(spelling)) for index, start, _end in issue.places]
 		issue.word = spelling
+	issue.rewrite = False
 	offset = spelling.find(issue.word)
 	while offset >= 0:
-		grown = _grownPlaces(document, issue.places, spelling[:offset], spelling[offset + len(issue.word):])
+		before, after = spelling[:offset], spelling[offset + len(issue.word):]
+		grown = _grownPlaces(document, issue.places, before, after)
 		if grown is not None:
+			issue.rewrite = any(document.paragraphs[index][start:end] != spelling for index, start, end in grown)
 			issue.places = grown
 			issue.word = spelling
 			break
 		offset = spelling.find(issue.word, offset + 1)
+	else:
+		moved = _relocatedPlaces(document, issue.places, spelling)
+		if moved is not None:
+			issue.rewrite = any(document.paragraphs[index][start:end] != spelling for index, start, end in moved)
+			issue.places = moved
+			issue.word = spelling
 	issue.typed = spelling if issue.word != spelling else None
 	index, start, end = issue.places[0]
 	text = document.paragraphs[index]
@@ -833,6 +925,9 @@ def reconsider(document, issue, spelling):
 	issue.kind = KIND_UNKNOWN
 	issue.note = None
 	issue.suggestions = suggest(spelling, issue.context[0], issue.context[1], document.corpus)
+	if issue.rewrite and dictionary.segmentScore(spelling)[0] == 0:
+		# The user joined the pieces into a spelling that is made of known words: it is the correction.
+		issue.suggestions = [spelling] + [item for item in issue.suggestions if item != spelling]
 	return issue.suggestions
 
 

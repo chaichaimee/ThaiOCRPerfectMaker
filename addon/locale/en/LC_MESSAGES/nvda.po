@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: ThaiOCRPerfectMaker 2026.12.0\n"
+"Project-Id-Version: ThaiOCRPerfectMaker 2027.1.0\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-12-04 19:12+0700\n"
+"POT-Creation-Date: 2026-12-27 07:54+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: English\n"
@@ -12,40 +12,36 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: ChaiBot Addon\n"
 
-#: settingsPanel.py:96
+#: settingsPanel.py:107
 msgid "&Blank line between paragraphs"
 msgstr "&Blank line between paragraphs"
 
-#: settingsPanel.py:100
+#: settingsPanel.py:111
 msgid "&Clean up symbols"
 msgstr "&Clean up symbols"
 
-#: settingsPanel.py:194
+#: settingsPanel.py:205
 msgid "&Cut:"
 msgstr "&Cut:"
 
-#: spellDialog.py:46
-msgid "&Edit field:"
-msgstr "&Edit field:"
-
-#: settingsPanel.py:118
+#: settingsPanel.py:129
 msgid "&Enhance image:"
 msgstr "&Enhance image:"
 
-#: settingsPanel.py:65
-#: settingsPanel.py:211
+#: settingsPanel.py:71
+#: settingsPanel.py:222
 msgid "&From page:"
 msgstr "&From page:"
 
-#: settingsPanel.py:82
+#: settingsPanel.py:93
 msgid "&Indent paragraphs"
 msgstr "&Indent paragraphs"
 
-#: settingsPanel.py:78
+#: settingsPanel.py:89
 msgid "&Keep line breaks"
 msgstr "&Keep line breaks"
 
-#: settingsPanel.py:203
+#: settingsPanel.py:214
 msgid "&Keep:"
 msgstr "&Keep:"
 
@@ -53,7 +49,7 @@ msgstr "&Keep:"
 msgid "&Misspelled words:"
 msgstr "&Misspelled words:"
 
-#: settingsPanel.py:219
+#: settingsPanel.py:230
 msgid "&Pages (5-10, 14, 20):"
 msgstr "&Pages (5-10, 14, 20):"
 
@@ -65,7 +61,7 @@ msgstr "&Pause"
 msgid "&Progress details:"
 msgstr "&Progress details:"
 
-#: settingsPanel.py:104
+#: settingsPanel.py:115
 msgid "&Remove headers and footers"
 msgstr "&Remove headers and footers"
 
@@ -89,8 +85,8 @@ msgstr "&Sentence:"
 msgid "&Stop"
 msgstr "&Stop"
 
-#: settingsPanel.py:68
-#: settingsPanel.py:214
+#: settingsPanel.py:74
+#: settingsPanel.py:225
 msgid "&To page:"
 msgstr "&To page:"
 
@@ -98,108 +94,124 @@ msgstr "&To page:"
 msgid "A&ctions..."
 msgstr "A&ctions..."
 
-#: settingsPanel.py:127
+#: settingsPanel.py:138
 msgid "Acc&uracy:"
 msgstr "Acc&uracy:"
 
-#: settingsPanel.py:51
+#: settingsPanel.py:57
 msgid "Add &page numbers"
 msgstr "Add &page numbers"
 
-#: spellDialog.py:245
+#: spellDialog.py:292
 msgid "Add frequent words to the dictionary"
 msgstr "Add frequent words to the dictionary"
 
-#: settingsPanel.py:178
+#: settingsPanel.py:189
 msgid "Add to dictionary"
 msgstr "Add to dictionary"
 
-#: spellDialog.py:343
+#: spellDialog.py:387
 msgid "Add to the dictionary"
 msgstr "Add to the dictionary"
 
-#: spellDialog.py:344
+#: spellDialog.py:390
 msgid "Add words found {count} times or more to the dictionary"
 msgstr "Add words found {count} times or more to the dictionary"
 
-#: spellDialog.py:268
+#: spellDialog.py:316
 msgid "Added to the dictionary"
 msgstr "Added to the dictionary"
 
-#: settingsPanel.py:59
+#: settingsPanel.py:65
 msgid "All"
 msgstr "All"
 
-#: settingsPanel.py:206
+#: settingsPanel.py:217
 msgid "All except selected"
 msgstr "All except selected"
 
-#: settingsPanel.py:121
+#: settingsPanel.py:132
 msgid "Always"
 msgstr "Always"
 
-#: settingsPanel.py:112
-#: settingsPanel.py:121
+#: settingsPanel.py:123
+#: settingsPanel.py:132
 msgid "Auto"
 msgstr "Auto"
 
-#: settingsPanel.py:142
+#: settingsPanel.py:153
 msgid "Browse..."
 msgstr "Browse..."
 
-#: settingsPanel.py:109
+#: settingsPanel.py:120
 msgid "C&olumns:"
 msgstr "C&olumns:"
 
-#: thaiOcrCore.py:303
+#: spellDialog.py:213
+msgid "Change the word, for example add the missing letters. Suggestions are found for the new text."
+msgstr "Change the word, for example add the missing letters. Suggestions are found for the new text."
+
+#: thaiOcrCore.py:314
 msgid "Choose a PDF or image file"
 msgstr "Choose a PDF or image file"
 
-#: thaiOcrCore.py:386
+#: thaiOcrCore.py:399
 msgid "Continue the conversion?"
 msgstr "Continue the conversion?"
 
-#: thaiOcrCore.py:519
+#: thaiOcrCore.py:532
 msgid "Conversion completed {pages} pages. Saved at {path}"
 msgstr "Conversion completed {pages} pages. Saved at {path}"
 
-#: thaiOcrCore.py:418
+#: thaiOcrCore.py:431
 msgid "Conversion stopped"
 msgstr "Conversion stopped"
 
-#: thaiOcrCore.py:415
+#: thaiOcrCore.py:428
 msgid "Conversion stopped. The finished pages are saved; choose the same file again to continue."
 msgstr "Conversion stopped. The finished pages are saved; choose the same file again to continue."
 
-#: settingsPanel.py:182
+#: settingsPanel.py:193
 msgid "Convert footnotes"
 msgstr "Convert footnotes"
 
-#: thaiOcrCore.py:107
+#: thaiOcrCore.py:118
 msgid "Converts the selected PDF or image file to a text or Word file with Thai OCR, or checks the spelling of the selected text or Word file; press twice to open the ThaiOCRPerfect Maker settings; press three times to cut the selected PDF file with PDF Cutter"
 msgstr "Converts the selected PDF or image file to a text or Word file with Thai OCR, or checks the spelling of the selected text or Word file; press twice to open the ThaiOCRPerfect Maker settings; press three times to cut the selected PDF file with PDF Cutter"
 
-#: spellDialog.py:202
+#: spellDialog.py:203
 msgid "Corrected to {word}"
 msgstr "Corrected to {word}"
 
-#: thaiOcrCore.py:275
+#: thaiOcrCore.py:286
 msgid "Created {name} with {count} pages"
 msgstr "Created {name} with {count} pages"
 
-#: thaiOcrCore.py:454
+#: thaiOcrCore.py:467
 msgid "Downloading {name} ({index} of {count}): {percent}%"
 msgstr "Downloading {name} ({index} of {count}): {percent}%"
 
-#: settingsPanel.py:130
+#: spellDialog.py:46
+msgid "Edit &field:"
+msgstr "Edit &field:"
+
+#: spellDialog.py:215
+msgid "Edit word"
+msgstr "Edit word"
+
+#: spellDialog.py:384
+msgid "Edit..."
+msgstr "Edit..."
+
+#: settingsPanel.py:141
 msgid "Fast"
 msgstr "Fast"
 
-#: settingsPanel.py:166
+#: settingsPanel.py:177
 msgid "Fi&x vowels from the document"
 msgstr "Fi&x vowels from the document"
 
-#: settingsPanel.py:148
+#: settingsPanel.py:159
 msgid "File &name ({filename}, {ext}, {date}, {time}):"
 msgstr "File &name ({filename}, {ext}, {date}, {time}):"
 
@@ -207,75 +219,84 @@ msgstr "File &name ({filename}, {ext}, {date}, {time}):"
 msgid "File: {name}"
 msgstr "File: {name}"
 
-#: settingsPanel.py:130
+#: settingsPanel.py:141
 msgid "High"
 msgstr "High"
 
-#: settingsPanel.py:130
+#: settingsPanel.py:141
 msgid "Highest"
 msgstr "Highest"
 
-#: spellDialog.py:341
+#: spellDialog.py:385
 msgid "Ignore"
 msgstr "Ignore"
 
-#: settingsPanel.py:87
+#: settingsPanel.py:98
 msgid "Indent &with:"
 msgstr "Indent &with:"
 
-#: spellDialog.py:309
+#: settingsPanel.py:84
+msgid "Keep original page numbers"
+msgstr "Keep original page numbers"
+
+#: settingsPanel.py:52
+msgid "Keep the original page layout in Word"
+msgstr "Keep the original page layout in Word"
+
+#: spellDialog.py:353
 msgid "Line {line}"
 msgstr "Line {line}"
 
-#: spellDialog.py:109
+#: spellDialog.py:110
 msgid "Line {line}, found {count} times."
 msgstr "Line {line}, found {count} times."
 
-#: thaiOcrCore.py:444
+#: thaiOcrCore.py:457
 msgid "Loading the OCR engine..."
 msgstr "Loading the OCR engine..."
 
-#: spellDialog.py:212
+#: spellDialog.py:251
 msgid "Marked as correct. It will not be listed again in any document"
 msgstr "Marked as correct. It will not be listed again in any document"
 
-#: settingsPanel.py:175
+#: settingsPanel.py:186
 msgid "New words (one per line):"
 msgstr "New words (one per line):"
 
-#: thaiOcrCore.py:500
+#: thaiOcrCore.py:513
 msgid "No OCR component is available for this version of NVDA. See the NVDA log for details."
 msgstr "No OCR component is available for this version of NVDA. See the NVDA log for details."
 
-#: thaiOcrCore.py:280
+#: thaiOcrCore.py:291
 msgid "No page was selected. Set the pages in the PDF Cutter settings."
 msgstr "No page was selected. Set the pages in the PDF Cutter settings."
 
-#: thaiOcrCore.py:217
+#: thaiOcrCore.py:228
 msgid "No spelling errors found"
 msgstr "No spelling errors found"
 
-#: spellDialog.py:317
+#: spellDialog.py:362
 msgid "No spelling errors to save"
 msgstr "No spelling errors to save"
 
-#: spellDialog.py:120
+#: spellDialog.py:121
+#: spellDialog.py:239
 msgid "No suggestion"
 msgstr "No suggestion"
 
-#: spellDialog.py:189
+#: spellDialog.py:190
 msgid "No suggestion for this word"
 msgstr "No suggestion for this word"
 
-#: spellDialog.py:234
+#: spellDialog.py:281
 msgid "No word occurs {count} times or more"
 msgstr "No word occurs {count} times or more"
 
-#: settingsPanel.py:130
+#: settingsPanel.py:141
 msgid "Normal"
 msgstr "Normal"
 
-#: spellDialog.py:262
+#: spellDialog.py:309
 msgid "Nothing was added. Use Ignore for this item"
 msgstr "Nothing was added. Use Ignore for this item"
 
@@ -283,15 +304,15 @@ msgstr "Nothing was added. Use Ignore for this item"
 msgid "OCR"
 msgstr "OCR"
 
-#: settingsPanel.py:121
+#: settingsPanel.py:132
 msgid "Off"
 msgstr "Off"
 
-#: settingsPanel.py:112
+#: settingsPanel.py:123
 msgid "One column"
 msgstr "One column"
 
-#: settingsPanel.py:153
+#: settingsPanel.py:164
 msgid "Open file w&hen done"
 msgstr "Open file w&hen done"
 
@@ -299,44 +320,44 @@ msgstr "Open file w&hen done"
 msgid "PDF Cutter"
 msgstr "PDF Cutter"
 
-#: settingsPanel.py:136
+#: settingsPanel.py:147
 msgid "PDF resolution (&DPI):"
 msgstr "PDF resolution (&DPI):"
 
-#: settingsPanel.py:56
+#: settingsPanel.py:62
 msgid "Pa&ges:"
 msgstr "Pa&ges:"
 
-#: settingsPanel.py:73
+#: settingsPanel.py:79
 msgid "Page &list (5, 10, 15):"
 msgstr "Page &list (5, 10, 15):"
 
-#: settingsPanel.py:292
-#: settingsPanel.py:316
+#: settingsPanel.py:309
+#: settingsPanel.py:333
 msgid "Page numbers must be whole numbers of 1 or more."
 msgstr "Page numbers must be whole numbers of 1 or more."
 
-#: thaiOcrCore.py:460
+#: thaiOcrCore.py:473
 msgid "Page {number} ({position} of {total}), {percent}%"
 msgstr "Page {number} ({position} of {total}), {percent}%"
 
-#: thaiOcrCore.py:462
+#: thaiOcrCore.py:475
 msgid "Page {page} of {total}, {percent}%"
 msgstr "Page {page} of {total}, {percent}%"
 
-#: spellDialog.py:306
+#: spellDialog.py:350
 msgid "Page {page}, line {line}"
 msgstr "Page {page}, line {line}"
 
-#: spellDialog.py:106
+#: spellDialog.py:107
 msgid "Page {page}, line {line}, found {count} times."
 msgstr "Page {page}, line {line}, found {count} times."
 
-#: thaiOcrCore.py:450
+#: thaiOcrCore.py:463
 msgid "Paused before page {number}. Press Resume to continue."
 msgstr "Paused before page {number}. Press Resume to continue."
 
-#: thaiOcrCore.py:432
+#: thaiOcrCore.py:445
 msgid "Pausing after the current page"
 msgstr "Pausing after the current page"
 
@@ -344,29 +365,29 @@ msgstr "Pausing after the current page"
 msgid "Progress bar:"
 msgstr "Progress bar:"
 
-#: settingsPanel.py:59
-#: settingsPanel.py:197
+#: settingsPanel.py:65
+#: settingsPanel.py:208
 msgid "Range"
 msgstr "Range"
 
-#: spellDialog.py:113
-#: spellDialog.py:293
+#: spellDialog.py:114
+#: spellDialog.py:341
 msgid "Rare spelling: the document uses {word} {count} times."
 msgstr "Rare spelling: the document uses {word} {count} times."
 
-#: spellDialog.py:342
+#: spellDialog.py:386
 msgid "Remove from the document"
 msgstr "Remove from the document"
 
-#: spellDialog.py:223
+#: spellDialog.py:268
 msgid "Removed"
 msgstr "Removed"
 
-#: spellDialog.py:333
+#: spellDialog.py:377
 msgid "Report saved as {name}"
 msgstr "Report saved as {name}"
 
-#: thaiOcrCore.py:427
+#: thaiOcrCore.py:440
 msgid "Resumed"
 msgstr "Resumed"
 
@@ -374,11 +395,11 @@ msgstr "Resumed"
 msgid "S&uggestions:"
 msgstr "S&uggestions:"
 
-#: settingsPanel.py:140
+#: settingsPanel.py:151
 msgid "Sa&ve folder (empty = same folder):"
 msgstr "Sa&ve folder (empty = same folder):"
 
-#: settingsPanel.py:158
+#: settingsPanel.py:169
 msgid "Sans-serif fonts (Kanit, Pro&mpt)"
 msgstr "Sans-serif fonts (Kanit, Pro&mpt)"
 
@@ -390,24 +411,24 @@ msgstr "Save &as:"
 msgid "Save &report spelling error"
 msgstr "Save &report spelling error"
 
-#: thaiOcrCore.py:447
+#: thaiOcrCore.py:460
 msgid "Saving the result file..."
 msgstr "Saving the result file..."
 
-#: thaiOcrCore.py:243
+#: thaiOcrCore.py:254
 msgid "Select a PDF file in File Explorer first."
 msgstr "Select a PDF file in File Explorer first."
 
-#: settingsPanel.py:142
+#: settingsPanel.py:153
 msgid "Select folder"
 msgstr "Select folder"
 
-#: settingsPanel.py:59
-#: settingsPanel.py:197
+#: settingsPanel.py:65
+#: settingsPanel.py:208
 msgid "Selected"
 msgstr "Selected"
 
-#: settingsPanel.py:206
+#: settingsPanel.py:217
 msgid "Selected pages"
 msgstr "Selected pages"
 
@@ -415,7 +436,7 @@ msgstr "Selected pages"
 msgid "Spelling errors"
 msgstr "Spelling errors"
 
-#: spellDialog.py:284
+#: spellDialog.py:332
 msgid "Spelling errors in {file}"
 msgstr "Spelling errors in {file}"
 
@@ -423,19 +444,15 @@ msgstr "Spelling errors in {file}"
 msgid "Starting..."
 msgstr "Starting..."
 
-#: spellDialog.py:290
+#: spellDialog.py:338
 msgid "Stray symbol or mark"
 msgstr "Stray symbol or mark"
 
-#: spellDialog.py:297
-msgid "Suggestions: not searched, the word occurs often and is probably a name"
-msgstr "Suggestions: not searched, the word occurs often and is probably a name"
-
-#: spellDialog.py:301
+#: spellDialog.py:345
 msgid "Suggestions: {list}"
 msgstr "Suggestions: {list}"
 
-#: settingsPanel.py:90
+#: settingsPanel.py:101
 msgid "Tab"
 msgstr "Tab"
 
@@ -443,136 +460,140 @@ msgstr "Tab"
 msgid "Text (.txt)"
 msgstr "Text (.txt)"
 
-#: thaiOcrCore.py:513
+#: thaiOcrCore.py:526
 msgid "Text recognition failed. See the NVDA log for details."
 msgstr "Text recognition failed. See the NVDA log for details."
 
 #: progressDialog.py:15
 #: settingsPanel.py:23
-#: settingsPanel.py:282
+#: settingsPanel.py:299
 #: thaiOcrCore.py:47
 msgid "ThaiOCRPerfect Maker"
 msgstr "ThaiOCRPerfect Maker"
 
-#: thaiOcrCore.py:537
+#: thaiOcrCore.py:550
 msgid "ThaiOCRPerfect Maker cannot start because required components are missing: {names}"
 msgstr "ThaiOCRPerfect Maker cannot start because required components are missing: {names}"
 
-#: thaiOcrCore.py:103
+#: thaiOcrCore.py:114
 msgid "ThaiOCRPerfect Maker components are ready."
 msgstr "ThaiOCRPerfect Maker components are ready."
 
-#: thaiOcrCore.py:502
+#: thaiOcrCore.py:515
 msgid "ThaiOCRPerfect Maker components were updated. Restart NVDA, then try again."
 msgstr "ThaiOCRPerfect Maker components were updated. Restart NVDA, then try again."
 
-#: thaiOcrCore.py:149
+#: thaiOcrCore.py:160
 msgid "ThaiOCRPerfect Maker is already converting a file."
 msgstr "ThaiOCRPerfect Maker is already converting a file."
 
-#: thaiOcrCore.py:498
+#: thaiOcrCore.py:511
 msgid "The OCR components could not be downloaded. Check the internet connection and try again."
 msgstr "The OCR components could not be downloaded. Check the internet connection and try again."
 
-#: thaiOcrCore.py:286
+#: thaiOcrCore.py:297
 msgid "The PDF file could not be opened."
 msgstr "The PDF file could not be opened."
 
-#: thaiOcrCore.py:382
+#: thaiOcrCore.py:395
 msgid "The conversion of {name} was stopped earlier. {done} of {total} pages are already converted. Continue from page {page}? Choose No to discard the saved progress and start again."
 msgstr "The conversion of {name} was stopped earlier. {done} of {total} pages are already converted. Continue from page {page}? Choose No to discard the saved progress and start again."
 
-#: spellDialog.py:164
+#: spellDialog.py:165
 msgid "The corrected file could not be saved."
 msgstr "The corrected file could not be saved."
 
-#: thaiOcrCore.py:504
+#: thaiOcrCore.py:517
 msgid "The downloaded OCR components could not be installed. Try again later."
 msgstr "The downloaded OCR components could not be installed. Try again later."
 
-#: spellDialog.py:193
+#: spellDialog.py:194
 msgid "The edit field holds the same spelling"
 msgstr "The edit field holds the same spelling"
 
-#: thaiOcrCore.py:213
+#: thaiOcrCore.py:224
 msgid "The file could not be checked."
 msgstr "The file could not be checked."
 
-#: thaiOcrCore.py:506
+#: thaiOcrCore.py:519
 msgid "The file could not be opened. It may be damaged or protected by a password."
 msgstr "The file could not be opened. It may be damaged or protected by a password."
 
-#: settingsPanel.py:296
-#: settingsPanel.py:319
+#: settingsPanel.py:313
+#: settingsPanel.py:336
 msgid "The first page of the range must not be after the last page."
 msgstr "The first page of the range must not be after the last page."
 
-#: thaiOcrCore.py:288
+#: thaiOcrCore.py:299
 msgid "The new PDF file could not be written."
 msgstr "The new PDF file could not be written."
 
-#: thaiOcrCore.py:508
+#: thaiOcrCore.py:521
 msgid "The page range is outside the file."
 msgstr "The page range is outside the file."
 
-#: thaiOcrCore.py:283
+#: thaiOcrCore.py:294
 msgid "The pages in the PDF Cutter settings do not exist in this file."
 msgstr "The pages in the PDF Cutter settings do not exist in this file."
 
-#: thaiOcrCore.py:146
+#: thaiOcrCore.py:157
 msgid "The previous conversion is still stopping. Please wait a moment."
 msgstr "The previous conversion is still stopping. Please wait a moment."
 
-#: spellDialog.py:329
+#: spellDialog.py:373
 msgid "The report could not be saved."
 msgstr "The report could not be saved."
 
-#: thaiOcrCore.py:510
+#: thaiOcrCore.py:523
 msgid "The result file could not be saved."
 msgstr "The result file could not be saved."
 
-#: settingsPanel.py:337
+#: settingsPanel.py:354
 msgid "The result file name is empty or contains only characters that Windows does not allow."
 msgstr "The result file name is empty or contains only characters that Windows does not allow."
 
-#: settingsPanel.py:333
+#: settingsPanel.py:350
 msgid "The result folder does not exist."
 msgstr "The result folder does not exist."
 
-#: settingsPanel.py:272
-#: spellDialog.py:258
+#: spellDialog.py:227
+msgid "The word was not changed"
+msgstr "The word was not changed"
+
+#: settingsPanel.py:289
+#: spellDialog.py:305
 msgid "The words could not be saved."
 msgstr "The words could not be saved."
 
-#: spellDialog.py:238
+#: spellDialog.py:285
 msgid "This adds {words} listed words that occur {count} times or more in this document to your dictionary, for example: {examples}. A word that occurs so often is most likely a name or a special term, not a typing mistake. OCR and later checks will recognize the added words and no longer list them. The document itself is not changed. Add them?"
 msgstr "This adds {words} listed words that occur {count} times or more in this document to your dictionary, for example: {examples}. A word that occurs so often is most likely a name or a special term, not a typing mistake. OCR and later checks will recognize the added words and no longer list them. The document itself is not changed. Add them?"
 
-#: thaiOcrCore.py:356
+#: thaiOcrCore.py:369
 msgid "This file type is not supported. Choose a PDF, PNG, JPG, BMP or TIFF file."
 msgstr "This file type is not supported. Choose a PDF, PNG, JPG, BMP or TIFF file."
 
-#: settingsPanel.py:163
+#: settingsPanel.py:174
 msgid "Threads (1-4):"
 msgstr "Threads (1-4):"
 
-#: settingsPanel.py:90
+#: settingsPanel.py:101
 msgid "Two spaces"
 msgstr "Two spaces"
 
-#: settingsPanel.py:266
+#: settingsPanel.py:283
 msgid "Type at least one word first."
 msgstr "Type at least one word first."
 
-#: settingsPanel.py:302
+#: settingsPanel.py:319
 msgid "Type the page numbers to convert, separated by commas, for example 5, 10, 15, 20."
 msgstr "Type the page numbers to convert, separated by commas, for example 5, 10, 15, 20."
 
-#: settingsPanel.py:310
+#: settingsPanel.py:327
 msgid "Type the pages to cut, for example 5-10, 14, 20."
 msgstr "Type the pages to cut, for example 5-10, 14, 20."
 
-#: settingsPanel.py:170
+#: settingsPanel.py:181
 msgid "Use Thai dictionar&y"
 msgstr "Use Thai dictionar&y"
 
@@ -580,38 +601,38 @@ msgstr "Use Thai dictionar&y"
 msgid "Word (.docx)"
 msgstr "Word (.docx)"
 
-#: spellDialog.py:273
+#: spellDialog.py:321
 msgid "_spelling_errors"
 msgstr "_spelling_errors"
 
-#: spellDialog.py:301
-msgid "none"
-msgstr "none"
-
-#: settingsPanel.py:277
+#: settingsPanel.py:294
 msgid "{added} words added, {known} already in the dictionary, {ignored} ignored."
 msgstr "{added} words added, {known} already in the dictionary, {ignored} ignored."
 
-#: thaiOcrCore.py:220
+#: spellDialog.py:236
+msgid "{count} suggestions"
+msgstr "{count} suggestions"
+
+#: thaiOcrCore.py:231
 msgid "{count} suspicious words found"
 msgstr "{count} suspicious words found"
 
-#: thaiOcrCore.py:522
+#: thaiOcrCore.py:535
 msgid "{count} suspicious words. Select the result file and press Alt+Windows+O to check them."
 msgstr "{count} suspicious words. Select the result file and press Alt+Windows+O to check them."
 
-#: spellDialog.py:284
+#: spellDialog.py:332
 msgid "{count} words, saved {date}"
 msgstr "{count} words, saved {date}"
 
-#: spellDialog.py:152
+#: spellDialog.py:153
 msgid "{message}. No more spelling errors"
 msgstr "{message}. No more spelling errors"
 
-#: spellDialog.py:149
+#: spellDialog.py:150
 msgid "{message}. {count} words left"
 msgstr "{message}. {count} words left"
 
-#: spellDialog.py:287
+#: spellDialog.py:335
 msgid "{number}. {word} (found {count} times)"
 msgstr "{number}. {word} (found {count} times)"

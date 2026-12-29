@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Chai Chaimee
+# Copyright (C) 2027 Chai Chaimee
 # Licensed under GNU General Public License. See COPYING.txt for details.
 
 import addonHandler

@@ -1,0 +1,242 @@
+This file:     ThirdPartyLicense.txt, in the root folder of the installed add-on.
+
+This file lists the software and data that ThaiOCRPerfect Maker uses but that was
+written by other people, with the license of each, who made it, and where to find
+the original. It is information, not legal advice.
+
+
+1. HOW THE THIRD-PARTY PARTS REACH THE USER
+-------------------------------------------
+
+The add-on package itself contains only the add-on's own code and the word list
+thaiDic.txt (section 4). It does NOT contain any of the libraries or OCR models
+below. They are downloaded the first time the add-on needs them and are kept
+outside the add-on, so that updating, uninstalling or reinstalling the add-on never
+downloads them again:
+
+  Folder:   userConfig\ChaiChaimee\bin\
+  Libraries: downloaded as wheel files from PyPI (https://pypi.org), host
+             files.pythonhosted.org, for Python 3.11 (32-bit or 64-bit as NVDA runs),
+             and checked against the SHA-256 digest that PyPI publishes.
+  Model:     downloaded from Hugging Face (https://huggingface.co), repository
+             iapp/OpenThai2.1-OCR-Text-20261118, revision v2.1.4, and checked against
+             the SHA256SUMS file of that revision.
+
+Each downloaded library keeps its own license files in a *.dist-info folder
+inside the bin folder (for example numpy-1.26.4.dist-info\LICENSE.txt). Those files
+are the complete and authoritative texts. This file summarizes them.
+
+
+2. LIBRARIES (DOWNLOADED AT FIRST USE)
+--------------------------------------
+
+2.1 NumPy
+  Version:      1.26.4
+  Used for:     image arrays and numeric work in all image and OCR steps
+  Created by:   NumPy Developers (original author Travis E. Oliphant et al.)
+  License:      BSD-3-Clause
+  Copyright:    Copyright (c) 2005-2023, NumPy Developers.
+  Homepage:     https://numpy.org
+  Source:       https://github.com/numpy/numpy
+  Notes:        The wheel also contains parts under other licenses (for example
+                OpenBLAS under BSD-3-Clause, and the lapack-lite, tempita, dragon4
+                and libdivide components under BSD-3-Clause, MIT, MIT and Zlib). Their
+                notices are in numpy-1.26.4.dist-info\LICENSE.txt.
+
+2.2 ONNX Runtime
+  Version:      1.18.1
+  Used for:     running the detector and recognizer models (det.onnx, rec.onnx, rec2.onnx)
+  Created by:   Microsoft Corporation
+  License:      MIT
+  Copyright:    Copyright (c) Microsoft Corporation
+  Homepage:     https://onnxruntime.ai
+  Source:       https://github.com/microsoft/onnxruntime
+  Notes:        The package contains a ThirdPartyNotices.txt with the licenses of the
+                components that ONNX Runtime itself includes.
+
+2.3 OpenCV (opencv-python-headless)
+  Version:      4.10.0.84
+  Used for:     reading image files, resizing, filtering, page cleanup and text-box work
+  Created by:   OpenCV team (the library); the Python packaging is by Olli-Pekka
+                Heinisuo and contributors
+  License:      OpenCV library: Apache-2.0. The packaging code of opencv-python: MIT
+                (Copyright (c) Olli-Pekka Heinisuo).
+  Homepage:     https://opencv.org
+  Source:       https://github.com/opencv/opencv  and  https://github.com/opencv/opencv-python
+  Notes:        The wheel redistributes other libraries in its cv2 folder, including
+                FFmpeg under the GNU Lesser General Public License (LGPL), and others
+                such as libpng, libjpeg-turbo, libtiff, libwebp and OpenJPEG under their
+                own permissive licenses. The full list and texts are in
+                opencv_python_headless-4.10.0.84.dist-info\LICENSE-3RD-PARTY.txt.
+                ThaiOCRPerfect Maker does not modify these libraries and uses them
+                only as separate files that the user's computer downloads.
+                The headless build has no graphical windows and no Qt.
+
+2.4 pyclipper
+  Version:      1.3.0.post5
+  Used for:     expanding detected text-box outlines (polygon offsetting)
+  Created by:   Angus Johnson (the Clipper library), Maxime Chalton, Lukas Treyer and
+                Gregor Ratajc (the Python wrapper); maintained by Cosimo Lupo
+  License:      MIT (the wrapper); the wrapped Clipper library (version 6.4.2) is
+                published by Angus Johnson under the Boost Software License 1.0
+  Copyright:    Copyright (c) 2015 Gregor Ratajc, Lukas Treyer, Maxime Chalton
+  Homepage:     https://github.com/greginvm/pyclipper
+  Notes:        Clipper: https://www.angusj.com/clipper2/Docs/Overview.htm
+
+2.5 pypdfium2
+  Version:      4.30.0
+  Used for:     opening PDF files and drawing pages as images
+  Created by:   pypdfium2-team
+  License:      (Apache-2.0 OR BSD-3-Clause) AND LicenseRef-PdfiumThirdParty
+                That is: the Python bindings may be used under either Apache-2.0 or
+                BSD-3-Clause, and the bundled PDFium binary carries its own
+                third-party notices (LicenseRef-PdfiumThirdParty).
+  Homepage:     https://github.com/pypdfium2-team/pypdfium2
+  Docs:         https://pypdfium2.readthedocs.io
+  Notes:        PDFium is a PDF rendering library created by Google and the PDFium
+                Authors, and is itself under BSD-3-Clause/Apache-2.0. Its bundled
+                components (for example libpng and others) are listed in
+                pypdfium2-4.30.0.dist-info\LicenseRef-PdfiumThirdParty.txt.
+                Also shipped there: Apache-2.0.txt, BSD-3-Clause.txt and CC-BY-4.0.txt.
+
+Python's own standard library is used as installed with NVDA and is not covered here.
+
+
+3. OCR MODELS AND ENGINE (DOWNLOADED AT FIRST USE)
+--------------------------------------------------
+
+3.1 OpenThai OCR model package
+  Name:         iapp/OpenThai2.1-OCR-Text-20261118
+  Revision:     v2.1.4
+  Used for:     Thai text detection (det.onnx) and recognition (rec.onnx, rec2.onnx), with
+                its character list rec_dict.txt and settings det.yml and config.json
+  Created by:   iApp Technology (the "iapp" organization on Hugging Face)
+  Source:       https://huggingface.co/iapp/OpenThai2.1-OCR-Text-20261118
+  License:      Not stated inside the downloaded files. The license is shown on the
+                model page above. THE AUTHOR OF THIS ADD-ON MUST CONFIRM IT THERE and
+                write it here before the add-on is published.
+  Notes:        det.yml names the detector as PP-OCRv6_tiny_det, which comes from the
+                PaddleOCR family of models by the PaddlePaddle authors (project
+                https://github.com/PaddlePaddle/PaddleOCR, Apache-2.0). Whether the
+                OpenThai weights keep that license must be read from the model page.
+
+3.2 OpenThai OCR runtime files
+  Files:        runtime/line_engine.py and runtime/thai_norm.py, downloaded with the model
+  Used for:     the text-line OCR engine and Thai character normalization
+  Created by:   the authors of the model package (see 3.1)
+  License:      same as the model package (see 3.1)
+  Notes:        ThaiOCRPerfect Maker loads these files unchanged and calls them from
+                its own code.
+
+
+4. DATA INCLUDED IN THE ADD-ON PACKAGE
+--------------------------------------
+
+4.1 thaiDic.txt (Thai word list)
+  Content:      72,161 Thai words, one per line, sorted by character code, without
+                definitions. Used to judge which reading of a text line is spelled
+                correctly. Words that the user adds are stored separately in
+                userConfig\ChaiChaimee\ThaiOCRPerfectMaker\dictionary.txt.
+  Made from:    a dictionary file (thaiDic.jsonl) that the add-on author supplied; the
+                definitions were removed and only the headwords kept.
+  Original source and license: NOT RECORDED. THE AUTHOR OF THIS ADD-ON MUST NAME THE
+                ORIGINAL DICTIONARY AND ITS LICENSE HERE. If the license does not allow
+                redistribution of the word list, thaiDic.txt must be removed from the
+                package before it is published.
+
+
+5. THE ADD-ON ITSELF
+--------------------
+
+  ThaiOCRPerfect Maker, Copyright (C) 2026 Chai Chaimee.
+  The source files carry the header "Licensed under GNU General Public License. See
+  COPYING.txt for details", which is the usual license for NVDA add-ons. A COPYING.txt
+  with the full license text is not in this package; the author should add it and
+  state the license version here.
+
+
+6. NOTICES ABOUT USE
+--------------------
+
+  - The libraries and the model are separate works. They are not changed by this add-on
+    and are not part of the add-on package.
+  - Removing a downloaded library from the bin folder is safe: the add-on downloads
+    it again when needed. Uninstalling the add-on does not delete the bin folder.
+  - Names such as NumPy, OpenCV, ONNX Runtime, PDFium, PaddleOCR and Hugging Face belong
+    to their owners and are used here only to say which software is meant.
+  - The software is provided "as is", without warranty of any kind, as stated in each
+    license below.
+
+
+7. LICENSE TEXTS THAT APPLY TO SEVERAL COMPONENTS
+-------------------------------------------------
+
+7.1 The MIT License
+    Applies to: ONNX Runtime, pyclipper, the opencv-python packaging code.
+
+    Copyright holders: Microsoft Corporation (ONNX Runtime); Gregor Ratajc, Lukas Treyer,
+    Maxime Chalton (pyclipper); Olli-Pekka Heinisuo (opencv-python packaging).
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+7.2 BSD 3-Clause License
+    Applies to: NumPy (Copyright (c) 2005-2023, NumPy Developers; all rights reserved);
+    also one of the two licenses offered for the pypdfium2 bindings.
+
+    Redistribution and use in source and binary forms, with or without
+    modification, are permitted provided that the following conditions are met:
+
+    1. Redistributions of source code must retain the above copyright notice, this
+       list of conditions and the following disclaimer.
+
+    2. Redistributions in binary form must reproduce the above copyright notice,
+       this list of conditions and the following disclaimer in the documentation
+       and/or other materials provided with the distribution.
+
+    3. Neither the name of the copyright holder nor the names of its contributors
+       may be used to endorse or promote products derived from this software
+       without specific prior written permission.
+
+    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+    ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+    WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+    DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+    FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+    DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+    SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+    CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+    OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+    OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+7.3 Licenses whose full text is not repeated here
+    Apache License 2.0 (OpenCV, pypdfium2 option, PaddleOCR):
+        https://www.apache.org/licenses/LICENSE-2.0
+    GNU Lesser General Public License 2.1 (FFmpeg inside the OpenCV wheel):
+        https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+    Boost Software License 1.0 (Clipper):
+        https://www.boost.org/LICENSE_1_0.txt
+    GNU General Public License (the add-on's own license):
+        https://www.gnu.org/licenses/
+    Complete copies for the downloaded libraries are in their *.dist-info folders
+    under userConfig\ChaiChaimee\bin\.
+
+
+TH Sarabun New (font, bundled and embedded in Word results)
+Copyright (c) 2010-2011 Software Industry Promotion Agency (Public Organization) (SIPA).
+License: GNU General Public License version 2 or later, as stated in the font file, with a font exception.

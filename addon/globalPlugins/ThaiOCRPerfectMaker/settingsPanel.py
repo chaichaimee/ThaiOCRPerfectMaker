@@ -46,6 +46,12 @@ class ThaiOcrSettingsPanel(SettingsPanel):
 			choices=[_("Text (.txt)"), _("Word (.docx)")],
 		)
 		self.formatChoice.SetSelection(settingsStore.OUTPUT_FORMATS.index(conf["outputFormat"]))
+		self.formatChoice.Bind(wx.EVT_CHOICE, self._onFormatChanged)
+		self._layoutHelper = guiHelper.BoxSizerHelper(self, orientation=wx.VERTICAL)
+		# Translators: Checkbox shown when the result is saved as Word. Checked: the document follows the paper size, lines, columns and tables of the original.
+		self.keepLayoutCheck = self._layoutHelper.addItem(wx.CheckBox(self, label=_("Keep the original page layout in Word")))
+		self.keepLayoutCheck.SetValue(conf["keepLayout"])
+		helper.addItem(self._layoutHelper.sizer)
 
 		# Translators: Checkbox in ThaiOCRPerfectMaker settings.
 		self.pageNumbersCheck = helper.addItem(wx.CheckBox(self, label=_("Add &page numbers")))
@@ -73,6 +79,11 @@ class ThaiOcrSettingsPanel(SettingsPanel):
 		self.listEdit = self._listHelper.addLabeledControl(_("Page &list (5, 10, 15):"), wx.TextCtrl)
 		self.listEdit.SetValue(conf["pageList"])
 		helper.addItem(self._listHelper.sizer)
+		self._keepHelper = guiHelper.BoxSizerHelper(self, orientation=wx.VERTICAL)
+		# Translators: Checkbox shown for a page range or a page list. Checked: the result shows the page numbers of the original file. Unchecked: the pages are numbered from 1.
+		self.keepPagesCheck = self._keepHelper.addItem(wx.CheckBox(self, label=_("Keep original page numbers")))
+		self.keepPagesCheck.SetValue(conf["keepPageNumbers"])
+		helper.addItem(self._keepHelper.sizer)
 
 		# Translators: Checkbox in ThaiOCRPerfectMaker settings.
 		self.lineBreaksCheck = helper.addItem(wx.CheckBox(self, label=_("&Keep line breaks")))
@@ -239,6 +250,9 @@ class ThaiOcrSettingsPanel(SettingsPanel):
 			mode = settingsStore.PAGE_MODES[self.pageModeChoice.GetSelection()]
 			self._ocrSizer.Show(self._rangeHelper.sizer, show=mode == "range", recursive=True)
 			self._ocrSizer.Show(self._listHelper.sizer, show=mode == "list", recursive=True)
+			self._ocrSizer.Show(self._keepHelper.sizer, show=mode in ("range", "list"), recursive=True)
+			isWord = settingsStore.OUTPUT_FORMATS[self.formatChoice.GetSelection()] == "docx"
+			self._ocrSizer.Show(self._layoutHelper.sizer, show=isWord, recursive=True)
 		self._settingsSizer.Layout()
 		self.Layout()
 
@@ -255,6 +269,9 @@ class ThaiOcrSettingsPanel(SettingsPanel):
 
 	def _onCutModeChanged(self, evt):
 		self._showCutFields()
+
+	def _onFormatChanged(self, evt):
+		self._showPageFields()
 
 	def _onPageModeChanged(self, evt):
 		self._showPageFields()
@@ -341,11 +358,13 @@ class ThaiOcrSettingsPanel(SettingsPanel):
 		conf = settingsStore.load()
 		conf.update(
 			outputFormat=settingsStore.OUTPUT_FORMATS[self.formatChoice.GetSelection()],
+			keepLayout=self.keepLayoutCheck.GetValue(),
 			addPageNumbers=self.pageNumbersCheck.GetValue(),
 			pageMode=settingsStore.PAGE_MODES[self.pageModeChoice.GetSelection()],
 			pageFrom=self.fromEdit.GetValue().strip(),
 			pageTo=self.toEdit.GetValue().strip(),
 			pageList=self.listEdit.GetValue().strip(),
+			keepPageNumbers=self.keepPagesCheck.GetValue(),
 			keepLineBreaks=self.lineBreaksCheck.GetValue(),
 			blankLinesBetweenParagraphs=self.blankLinesCheck.GetValue(),
 			cleanPunctuation=self.cleanCheck.GetValue(),

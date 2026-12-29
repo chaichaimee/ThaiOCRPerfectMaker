@@ -14,7 +14,7 @@ from . import dataFolder
 
 _VERSION = 1
 _FOLDER = "resume"
-_FINGERPRINT_FIELDS = ("accuracy", "dpi", "enhanceImage", "useDictionary", "useRec2", "pageFrom", "pageTo", "pageNumbers")
+_FINGERPRINT_FIELDS = ("outputFormat", "keepLayout", "accuracy", "dpi", "enhanceImage", "useDictionary", "useRec2", "pageFrom", "pageTo", "pageNumbers")
 
 
 def _plain(value):
@@ -40,7 +40,7 @@ def _stamp(path):
 
 
 def save(path, settings, selected, pages):
-	"""pages: list of (number, height, lines). Written through a temporary file so a crash never leaves half a file."""
+	"""pages: list of (number, height, lines, width, pointSize, tables). Written through a temporary file so a crash never leaves half a file."""
 	target = statePath(path)
 	os.makedirs(os.path.dirname(target), exist_ok=True)
 	last = pages[-1] if pages else None
@@ -52,7 +52,10 @@ def save(path, settings, selected, pages):
 		"selected": list(selected),
 		"lastPage": last[0] if last else 0,
 		"lastPageLineCount": len(last[2]) if last else 0,
-		"pages": [{"number": number, "height": height, "lines": lines} for number, height, lines in pages],
+		"pages": [
+			{"number": number, "height": height, "lines": lines, "width": width, "pointSize": pointSize, "tables": tables}
+			for number, height, lines, width, pointSize, tables in pages
+		],
 	}
 	temporary = target + ".tmp"
 	with open(temporary, "w", encoding="utf-8") as stateFile:

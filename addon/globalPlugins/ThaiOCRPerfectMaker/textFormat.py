@@ -100,12 +100,20 @@ class Paragraph:
 	indents: list = field(default_factory=list)
 	isFootnote: bool = False
 	blankBefore: bool = False
+	boxes: list = field(default_factory=list)
 
 
 @dataclass
 class PageContent:
 	number: int
 	paragraphs: list = field(default_factory=list)
+	# Size of the read page image in pixels, and the paper size of a PDF page in points.
+	width: int = 0
+	height: int = 0
+	pointSize: tuple = None
+	# Word output only: blocks in reading order and the measured lines of the page.
+	blocks: list = field(default_factory=list)
+	raw: list = field(default_factory=list)
 
 
 class _Row:
@@ -740,14 +748,18 @@ def _splitParagraphs(rows, isFootnote):
 	def isIndented(row):
 		return _FIRST_LINE_INDENT * height < row.left - margin <= _MAX_INDENT * height
 
-	paragraphs = [Paragraph([rows[0].text], [isIndented(rows[0])], isFootnote)]
+	def box(row):
+		return (row.left, row.right, row.top, row.bottom)
+
+	paragraphs = [Paragraph([rows[0].text], [isIndented(rows[0])], isFootnote, boxes=[box(rows[0])])]
 	for previous, current in zip(rows, rows[1:]):
 		wideGap = current.top - previous.bottom >= height
 		if wideGap or _startsParagraph(previous, current, measures):
-			paragraphs.append(Paragraph([current.text], [isIndented(current)], isFootnote, wideGap))
+			paragraphs.append(Paragraph([current.text], [isIndented(current)], isFootnote, wideGap, [box(current)]))
 		else:
 			paragraphs[-1].lines.append(current.text)
 			paragraphs[-1].indents.append(isIndented(current))
+			paragraphs[-1].boxes.append(box(current))
 	return paragraphs
 
 

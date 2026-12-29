@@ -337,7 +337,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			pageNumbers = tuple(settingsStore.parsePageList(conf["pageList"]) or ())
 		return ocrWorker.JobSettings(
 			outputFormat=conf["outputFormat"],
+			keepLayout=conf["keepLayout"],
 			addPageNumbers=conf["addPageNumbers"],
+			keepPageNumbers=conf["keepPageNumbers"],
 			keepLineBreaks=conf["keepLineBreaks"],
 			blankLines=conf["blankLinesBetweenParagraphs"],
 			cleanPunctuation=conf["cleanPunctuation"],

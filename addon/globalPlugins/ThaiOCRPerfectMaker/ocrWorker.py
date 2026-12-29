@@ -11,11 +11,11 @@ import sys
 import threading
 import time
 import types
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import logHandler
 
-from . import corrections, dictionary, docxWriter, imageEnhance, libInstaller, libLoader, readingMerge, resultFiles, resumeStore, spellCheck, spellFix, textFormat
+from . import cerMonitor, corrections, dictionary, docxWriter, imageEnhance, libInstaller, libLoader, pageAnalysis, pageLayout, plainDocxWriter, readingMerge, resultFiles, resumeStore, spellCheck, spellFix, textFormat
 
 PDF_EXTENSIONS = (".pdf",)
 IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".jpe", ".jfif", ".bmp", ".dib", ".tif", ".tiff", ".webp", ".jp2", ".pgm", ".ppm", ".pbm")
@@ -55,7 +55,9 @@ _MIN_OVERLAP = 0.5
 @dataclass
 class JobSettings:
 	outputFormat: str = "txt"
+	keepLayout: bool = False
 	addPageNumbers: bool = True
+	keepPageNumbers: bool = False
 	keepLineBreaks: bool = True
 	blankLines: bool = False
 	cleanPunctuation: bool = True
@@ -83,6 +85,9 @@ class PageData:
 	number: int
 	lines: list
 	height: int
+	width: int = 0
+	pointSize: tuple = None
+	tables: list = field(default_factory=list)
 
 
 @dataclass
@@ -129,6 +134,7 @@ def _getEngine(useRec2, threads):
 		_engineKey = None
 		libLoader.registerPaths()
 		module = _loadRuntimeModule()
+		cerMonitor.install(module)
 		overrides = copy.deepcopy(libLoader.MODEL_TUNING)
 		overrides["rec2"] = {"file": "rec2.onnx" if key[0] else ""}
 		startedAt = time.perf_counter()
@@ -147,6 +153,17 @@ def _getEngine(useRec2, threads):
 			% (time.perf_counter() - startedAt, getattr(_engine, "backend", "?"), key[0], key[1])
 		)
 		return _engine
+
+
+def _readLines(engine, image, useDictionary):
+	"""The lines of one page image. With the dictionary on, a second choice of the recognizer that spells better is taken
+	(cerMonitor); the second choices are dropped from the lines either way."""
+	lines = engine.read(image)["lines"]
+	apply = bool(useDictionary) and dictionary.isAvailable()
+	lines, fixes = cerMonitor.refineLines(lines, apply)
+	if fixes:
+		logHandler.log.debug("ThaiOCRPerfectMaker: %d characters changed to the recognizer's second choice" % fixes)
+	return lines
 
 
 def _loadImagePages(path):
@@ -180,6 +197,16 @@ class PageSource:
 		else:
 			self._frames = _loadImagePages(path)
 			self.pageCount = len(self._frames)
+
+	def pointSize(self, pageNumber):
+		"""Paper size of a PDF page in points; None for an image file."""
+		if self._document is None:
+			return None
+		page = self._document[pageNumber - 1]
+		try:
+			return tuple(page.get_size())
+		finally:
+			page.close()
 
 	def render(self, pageNumber, scale=1.0):
 		"""BGR pixels of a page (1-based); scale multiplies the base resolution."""
@@ -368,7 +395,7 @@ def _compareReadings(engine, source, pageNumber, baseImage, lines, enhanced, eve
 		if enhanced:
 			image = imageEnhance.prepare(image, "always")[0]
 		ratio = image.shape[1] / float(baseImage.shape[1])
-		reading = engine.read(image)["lines"]
+		reading = _readLines(engine, image, useDictionary)
 		alternates.append([(_bounds(other["box"], ratio), other) for other in reading])
 	replacements = {}
 	evidence = {}
@@ -485,7 +512,7 @@ class OcrJob(threading.Thread):
 		if not pages:
 			return
 		try:
-			resumeStore.save(self.path, self.settings, selected, [(page.number, page.height, page.lines) for page in pages])
+			resumeStore.save(self.path, self.settings, selected, [(page.number, page.height, page.lines, page.width, page.pointSize, page.tables) for page in pages])
 		except (OSError, ValueError, TypeError):
 			logHandler.log.warning("ThaiOCRPerfectMaker: could not save the progress", exc_info=True)
 
@@ -563,7 +590,7 @@ class OcrJob(threading.Thread):
 		count = len(selected)
 		pages = []
 		if self._resumeState is not None:
-			pages = [PageData(entry["number"], entry["lines"], entry["height"]) for entry in self._resumeState["pages"] if entry["number"] in selected]
+			pages = [PageData(entry["number"], entry["lines"], entry["height"], entry.get("width", 0), entry.get("pointSize"), entry.get("tables", [])) for entry in self._resumeState["pages"] if entry["number"] in selected]
 		finished = set(page.number for page in pages)
 		self.pagesRead = len(pages)
 		unsaved = 0
@@ -584,13 +611,15 @@ class OcrJob(threading.Thread):
 			try:
 				pixels = source.render(number)
 				pixels, enhanced = imageEnhance.prepare(pixels, self.settings.enhanceImage)
-				lines = engine.read(pixels)["lines"]
+				lines = _readLines(engine, pixels, self.settings.useDictionary)
 				if self.settings.accuracy != "fast":
 					lines = _compareReadings(
 						engine, source, number, pixels, lines, enhanced, self.settings.accuracy in ("best", "maximum"), self.settings.useDictionary,
 						_MAXIMUM_SCALES if self.settings.accuracy == "maximum" else _ALTERNATE_SCALES,
 					)
-				pageHeight = pixels.shape[0]
+				pageHeight, pageWidth = pixels.shape[:2]
+				pointSize = source.pointSize(number)
+				tables = pageAnalysis.analyze(engine, pixels, lines) if self.settings.outputFormat == "docx" and self.settings.keepLayout else []
 			except Exception:
 				logHandler.log.error("ThaiOCRPerfectMaker: could not read page %d" % number, exc_info=True)
 				return JobResult("error", errorCode=ERROR_OCR, detail="page %d" % number)
@@ -598,13 +627,15 @@ class OcrJob(threading.Thread):
 				pixels = None
 			doubtfulLeft += len(_suspectLines(lines, self.settings.useDictionary))
 			logHandler.log.debug("ThaiOCRPerfectMaker: page %d/%d read in %.1fs" % (position, count, time.perf_counter() - startedAt))
-			pages.append(PageData(number, lines, pageHeight))
+			pages.append(PageData(number, lines, pageHeight, pageWidth, pointSize, tables))
 			self.pagesRead = len(pages)
 			unsaved += 1
 			if unsaved >= _CHECKPOINT_EVERY:
 				unsaved = 0
 				self._checkpoint(pages, selected)
 			self._onProgress(self, position, count, STAGE_READ, number)
+		touched = sum(1 for page in pages for line in page.lines if line.get("cerFixes"))
+		logHandler.log.info("ThaiOCRPerfectMaker: %d lines changed to the recognizer's second choice" % touched)
 		if self.settings.accuracy in ("best", "maximum"):
 			entries = [(line["text"], line.get("readings", [])) for page in pages for line in page.lines]
 			texts, settled = readingMerge.settleFromDocument(entries)
@@ -663,8 +694,10 @@ class OcrJob(threading.Thread):
 
 	def _save(self, pages):
 		settings = self.settings
+		keepLayout = settings.outputFormat == "docx" and settings.keepLayout
 		options = textFormat.LayoutOptions(
-			keepLineBreaks=settings.keepLineBreaks,
+			# A Word file that keeps the original layout always follows the printed lines.
+			keepLineBreaks=settings.keepLineBreaks or keepLayout,
 			blankLines=settings.blankLines,
 			cleanPunctuation=settings.cleanPunctuation,
 			removeRunningText=settings.removeRunningText,
@@ -686,8 +719,18 @@ class OcrJob(threading.Thread):
 			]
 		finally:
 			textFormat.trace = None
+		for page, content in zip(pages, contents):
+			content.width, content.height, content.pointSize = page.width, page.height, page.pointSize
+			if keepLayout:
+				content.raw = [line for line in page.lines if id(line) not in running]
+				content.blocks = pageLayout.buildBlocks(page.number, content.raw, page.tables, page.height, options)
+		if not settings.keepPageNumbers:
+			# The page label counts the pages of the result; the original number was only needed to read the page.
+			for label, content in enumerate(contents, 1):
+				content.number = label
 		if settings.outputFormat == "docx":
-			extension, document = ".docx", docxWriter.buildDocx(contents, options)
+			writer = docxWriter if keepLayout else plainDocxWriter
+			extension, document = ".docx", writer.buildDocx(contents, options)
 		else:
 			extension, document = ".txt", textFormat.renderText(contents, options)
 		wantedPath = resultFiles.chooseOutputPath(self.path, settings.resultFolder, settings.resultName, extension)
